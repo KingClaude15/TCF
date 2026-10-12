@@ -33,10 +33,14 @@ function getSpeechRecognition() {
   const rec = new Ctor()
   rec.lang = 'fr-FR'
   rec.interimResults = true
-  rec.continuous = false
+  // continuous + manual Stop is more reliable than one-shot (avoids instant no-speech errors)
+  rec.continuous = true
   rec.maxAlternatives = 1
   return rec
 }
+
+const STT_SOFT_ERRORS = new Set(['no-speech', 'aborted', 'aborted-by-user'])
+
 
 /**
  * Interactive EO Tâche 2: candidate asks questions by voice;
@@ -53,6 +57,8 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
   const [started, setStarted] = useState(false)
   const [done, setDone] = useState(false)
   const recRef = useRef(null)
+  const finalTextRef = useRef('')
+  const intentionalStopRef = useRef(false)
   const bottomRef = useRef(null)
   const sttSupported = typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition)
   const ttsSupported = typeof window !== 'undefined' && !!window.speechSynthesis
@@ -159,70 +165,128 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
     setTyped('')
   }
 
+  function stopListening({ submit } = { submit: true }) {
+    intentionalStopRef.current = true
+    try {
+      recRef.current?.stop?.()
+    } catch {
+      /* ignore */
+    }
+    setListening(false)
+    if (submit) {
+      const text = finalTextRef.current.trim()
+      finalTextRef.current = ''
+      setInterim('')
+      if (text) sendMessage(text)
+      else toast('Aucune parole détectée — réessaie en parlant un peu plus longtemps, ou écris ta question.', { icon: '🎤' })
+    }
+  }
+
   function toggleListen() {
     if (busy || disabled || done) return
 
+    // Stop → finalize transcript and send
     if (listening) {
-      try {
-        recRef.current?.stop?.()
-      } catch {
-        /* ignore */
-      }
-      setListening(false)
+      stopListening({ submit: true })
       return
     }
 
     if (!sttSupported) {
       setShowType(true)
-      toast.error('La reconnaissance vocale n’est pas disponible (utilise Chrome) — tu peux écrire ta question.')
+      toast.error('La reconnaissance vocale n’est pas disponible sur ce navigateur (Chrome recommandé) — tu peux écrire ta question.')
       return
     }
+
+    // Don't fight TTS for the mic
+    if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
+    setSpeaking(false)
 
     const rec = getSpeechRecognition()
     if (!rec) {
       setShowType(true)
+      toast.error('Reconnaissance vocale indisponible — utilise le champ Écrire.')
       return
     }
+
     recRef.current = rec
-    let finalText = ''
+    finalTextRef.current = ''
+    intentionalStopRef.current = false
 
     rec.onstart = () => {
       setListening(true)
       setInterim('')
     }
+
     rec.onresult = (event) => {
       let interimBuf = ''
-      let finalBuf = ''
       for (let i = event.resultIndex; i < event.results.length; i++) {
         const r = event.results[i]
-        if (r.isFinal) finalBuf += r[0].transcript
-        else interimBuf += r[0].transcript
+        const piece = r[0]?.transcript || ''
+        if (r.isFinal) finalTextRef.current = `${finalTextRef.current} ${piece}`.trim()
+        else interimBuf += piece
       }
-      if (finalBuf) finalText += finalBuf
-      setInterim(finalText + interimBuf)
+      setInterim(`${finalTextRef.current} ${interimBuf}`.trim())
     }
+
     rec.onerror = (ev) => {
-      setListening(false)
-      if (ev.error === 'not-allowed') {
-        toast.error('Micro refusé — autorise le micro ou écris ta question.')
-        setShowType(true)
-      } else if (ev.error !== 'aborted') {
-        toast.error('Reconnaissance vocale interrompue — réessaie ou écris.')
-        setShowType(true)
+      const code = ev?.error || ''
+      // Soft / expected: silence timeout, user stop, etc. — no scary toast
+      if (STT_SOFT_ERRORS.has(code) || code === 'aborted') {
+        return
       }
+      if (code === 'not-allowed' || code === 'service-not-allowed') {
+        setListening(false)
+        toast.error('Micro refusé — autorise le micro dans le navigateur, ou écris ta question.')
+        setShowType(true)
+        return
+      }
+      if (code === 'audio-capture') {
+        setListening(false)
+        toast.error('Aucun micro détecté — branche un micro ou écris ta question.')
+        setShowType(true)
+        return
+      }
+      if (code === 'network') {
+        setListening(false)
+        toast.error('Reconnaissance vocale nécessite Internet (service navigateur). Vérifie ta connexion ou écris.')
+        setShowType(true)
+        return
+      }
+      // Other codes: keep listening if continuous still running; only warn once softly
+      console.warn('[STT]', code)
     }
+
     rec.onend = () => {
+      // Chrome often ends the session after a pause even with continuous=true.
+      // If the user did not press Stop, try to restart while still in "listening" intent.
+      if (!intentionalStopRef.current && !busy && !done && !disabled) {
+        try {
+          rec.start()
+          return
+        } catch {
+          // fall through to finalize
+        }
+      }
       setListening(false)
-      const text = (finalText || interim).trim()
+      const text = finalTextRef.current.trim()
+      finalTextRef.current = ''
       setInterim('')
-      if (text) sendMessage(text)
+      if (intentionalStopRef.current && text) {
+        sendMessage(text)
+      } else if (intentionalStopRef.current && !text) {
+        toast('Aucune parole détectée — réessaie ou écris ta question.', { icon: '🎤' })
+      }
+      intentionalStopRef.current = false
     }
 
     try {
       rec.start()
-    } catch {
-      toast.error('Impossible de démarrer le micro.')
+      toast.success('Micro actif — pose ta question, puis appuie sur Stop.', { duration: 2500 })
+    } catch (e) {
+      console.warn(e)
+      toast.error('Impossible de démarrer le micro — réessaie ou écris ta question.')
       setListening(false)
+      setShowType(true)
     }
   }
 
@@ -317,7 +381,7 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
                   onClick={toggleListen}
                 >
                   {listening ? <MicOff size={16} /> : <Mic size={16} />}
-                  {listening ? 'Stop' : 'Poser une question (micro)'}
+                  {listening ? 'Stop — envoyer' : 'Parler (micro)'}
                 </button>
                 <button
                   type="button"
@@ -331,6 +395,11 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
                   <RotateCcw size={16} /> Recommencer
                 </button>
               </div>
+
+              <p className="text-[11px] text-slate-500">
+                Astuce : appuie sur <strong>Parler</strong>, pose ta question clairement, puis <strong>Stop — envoyer</strong>.
+                Sur téléphone ou Safari, préfère <strong>Écrire</strong> si le micro échoue.
+              </p>
 
               {showType && (
                 <form
