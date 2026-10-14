@@ -33,21 +33,17 @@ function getSpeechRecognition() {
   const rec = new Ctor()
   rec.lang = 'fr-FR'
   rec.interimResults = true
-  // continuous + manual Stop is more reliable than one-shot (avoids instant no-speech errors)
   rec.continuous = true
   rec.maxAlternatives = 1
   return rec
 }
 
-const STT_SOFT_ERRORS = new Set(['no-speech', 'aborted', 'aborted-by-user'])
-
-
 /**
- * Interactive EO Tâche 2: candidate asks questions by voice;
- * AI replies in character with TTS playback.
+ * Interactive EO Tâche 2: candidate asks by voice; AI answers with TTS.
+ * liveTextRef holds final+interim so Stop never loses what the user sees on screen.
  */
 export default function EoInteractiveTache2({ prompt, disabled }) {
-  const [history, setHistory] = useState([]) // { role: 'user'|'assistant', content: string }
+  const [history, setHistory] = useState([])
   const [listening, setListening] = useState(false)
   const [interim, setInterim] = useState('')
   const [busy, setBusy] = useState(false)
@@ -56,11 +52,15 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
   const [showType, setShowType] = useState(false)
   const [started, setStarted] = useState(false)
   const [done, setDone] = useState(false)
+
   const recRef = useRef(null)
-  const finalTextRef = useRef('')
-  const intentionalStopRef = useRef(false)
   const bottomRef = useRef(null)
-  const sttSupported = typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition)
+  const liveTextRef = useRef('')
+  const intentionalStopRef = useRef(false)
+  const listeningRef = useRef(false)
+
+  const sttSupported =
+    typeof window !== 'undefined' && !!(window.SpeechRecognition || window.webkitSpeechRecognition)
   const ttsSupported = typeof window !== 'undefined' && !!window.speechSynthesis
 
   const turnsUsed = history.filter((h) => h.role === 'user').length
@@ -70,7 +70,6 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
   }, [history, interim, busy])
 
   useEffect(() => {
-    // Chrome loads voices async
     if (typeof window !== 'undefined' && window.speechSynthesis) {
       window.speechSynthesis.getVoices()
       const h = () => window.speechSynthesis.getVoices()
@@ -81,6 +80,7 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
 
   useEffect(() => {
     return () => {
+      intentionalStopRef.current = true
       try {
         recRef.current?.abort?.()
       } catch {
@@ -90,28 +90,32 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
     }
   }, [])
 
-  const playReply = useCallback((text) => {
-    if (!text) return
-    if (!ttsSupported) {
-      toast('Synthèse vocale indisponible sur cet appareil — lis la réponse à l’écran.')
-      return
-    }
-    setSpeaking(true)
-    speakFrench(text, { onEnd: () => setSpeaking(false) })
-  }, [ttsSupported])
+  const playReply = useCallback(
+    (text) => {
+      if (!text) return
+      if (!ttsSupported) {
+        toast('Synthèse vocale indisponible — lis la réponse à l’écran.')
+        return
+      }
+      setSpeaking(true)
+      speakFrench(text, { onEnd: () => setSpeaking(false) })
+    },
+    [ttsSupported]
+  )
 
   const sendMessage = useCallback(
     async (text) => {
       const msg = String(text || '').trim()
       if (!msg || busy || done || disabled) return
       if (turnsUsed >= MAX_TURNS) {
-        toast.error(`Maximum ${MAX_TURNS} questions atteint. Termine ou recommence.`)
+        toast.error(`Maximum ${MAX_TURNS} questions atteint.`)
         setDone(true)
         return
       }
 
       setBusy(true)
       setInterim('')
+      liveTextRef.current = ''
       const nextHistory = [...history, { role: 'user', content: msg }]
       setHistory(nextHistory)
 
@@ -124,12 +128,9 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
         const withAi = [...nextHistory, { role: 'assistant', content: reply }]
         setHistory(withAi)
         playReply(reply)
-        if (withAi.filter((h) => h.role === 'user').length >= MAX_TURNS) {
-          setDone(true)
-        }
+        if (withAi.filter((h) => h.role === 'user').length >= MAX_TURNS) setDone(true)
       } catch (e) {
         toast.error(e.message || 'Erreur IA')
-        // keep user message in history so they can retry by speaking again
       } finally {
         setBusy(false)
         setTyped('')
@@ -142,21 +143,24 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
     setStarted(true)
     setDone(false)
     setHistory([])
-    const intro =
-      'Bonjour. Je suis prêt à répondre à vos questions. Vous pouvez commencer.'
+    liveTextRef.current = ''
+    const intro = 'Bonjour. Je suis prêt à répondre à vos questions. Vous pouvez commencer.'
     setHistory([{ role: 'assistant', content: intro }])
     playReply(intro)
   }
 
   function resetSession() {
     if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
+    intentionalStopRef.current = true
     try {
       recRef.current?.abort?.()
     } catch {
       /* ignore */
     }
+    listeningRef.current = false
     setListening(false)
     setInterim('')
+    liveTextRef.current = ''
     setBusy(false)
     setSpeaking(false)
     setHistory([])
@@ -165,126 +169,129 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
     setTyped('')
   }
 
-  function stopListening({ submit } = { submit: true }) {
-    intentionalStopRef.current = true
-    try {
-      recRef.current?.stop?.()
-    } catch {
-      /* ignore */
-    }
-    setListening(false)
-    if (submit) {
-      const text = finalTextRef.current.trim()
-      finalTextRef.current = ''
-      setInterim('')
-      if (text) sendMessage(text)
-      else toast('Aucune parole détectée — réessaie en parlant un peu plus longtemps, ou écris ta question.', { icon: '🎤' })
+  function commitHeardText() {
+    const text = String(liveTextRef.current || '').trim()
+    liveTextRef.current = ''
+    setInterim('')
+    if (text) {
+      sendMessage(text)
+    } else {
+      toast('Aucune parole détectée — réessaie ou écris ta question.', { icon: '🎤' })
+      setShowType(true)
     }
   }
 
   function toggleListen() {
     if (busy || disabled || done) return
 
-    // Stop → finalize transcript and send
-    if (listening) {
-      stopListening({ submit: true })
+    if (listeningRef.current) {
+      intentionalStopRef.current = true
+      listeningRef.current = false
+      setListening(false)
+      try {
+        recRef.current?.stop?.()
+      } catch {
+        /* ignore */
+      }
+      // Use the text currently shown on screen (liveTextRef), not only "final" results
+      commitHeardText()
       return
     }
 
     if (!sttSupported) {
       setShowType(true)
-      toast.error('La reconnaissance vocale n’est pas disponible sur ce navigateur (Chrome recommandé) — tu peux écrire ta question.')
+      toast.error('Reconnaissance vocale indisponible (Chrome recommandé) — écris ta question.')
       return
     }
 
-    // Don't fight TTS for the mic
     if (typeof window !== 'undefined') window.speechSynthesis?.cancel()
     setSpeaking(false)
 
     const rec = getSpeechRecognition()
     if (!rec) {
       setShowType(true)
-      toast.error('Reconnaissance vocale indisponible — utilise le champ Écrire.')
       return
     }
 
     recRef.current = rec
-    finalTextRef.current = ''
+    liveTextRef.current = ''
     intentionalStopRef.current = false
 
     rec.onstart = () => {
+      listeningRef.current = true
       setListening(true)
       setInterim('')
     }
 
     rec.onresult = (event) => {
-      let interimBuf = ''
-      for (let i = event.resultIndex; i < event.results.length; i++) {
+      let finalParts = ''
+      let interimParts = ''
+      for (let i = 0; i < event.results.length; i++) {
         const r = event.results[i]
         const piece = r[0]?.transcript || ''
-        if (r.isFinal) finalTextRef.current = `${finalTextRef.current} ${piece}`.trim()
-        else interimBuf += piece
+        if (r.isFinal) finalParts += `${piece} `
+        else interimParts += piece
       }
-      setInterim(`${finalTextRef.current} ${interimBuf}`.trim())
+      const combined = `${finalParts}${interimParts}`.replace(/\s+/g, ' ').trim()
+      liveTextRef.current = combined
+      setInterim(combined)
     }
 
     rec.onerror = (ev) => {
       const code = ev?.error || ''
-      // Soft / expected: silence timeout, user stop, etc. — no scary toast
-      if (STT_SOFT_ERRORS.has(code) || code === 'aborted') {
-        return
-      }
+      if (code === 'no-speech' || code === 'aborted') return
       if (code === 'not-allowed' || code === 'service-not-allowed') {
+        listeningRef.current = false
         setListening(false)
-        toast.error('Micro refusé — autorise le micro dans le navigateur, ou écris ta question.')
+        toast.error('Micro refusé — autorise le micro, ou écris ta question.')
         setShowType(true)
         return
       }
       if (code === 'audio-capture') {
+        listeningRef.current = false
         setListening(false)
-        toast.error('Aucun micro détecté — branche un micro ou écris ta question.')
+        toast.error('Aucun micro détecté — écris ta question.')
         setShowType(true)
         return
       }
       if (code === 'network') {
+        listeningRef.current = false
         setListening(false)
-        toast.error('Reconnaissance vocale nécessite Internet (service navigateur). Vérifie ta connexion ou écris.')
+        toast.error('Reconnaissance vocale nécessite Internet — vérifie ta connexion ou écris.')
         setShowType(true)
         return
       }
-      // Other codes: keep listening if continuous still running; only warn once softly
       console.warn('[STT]', code)
     }
 
     rec.onend = () => {
-      // Chrome often ends the session after a pause even with continuous=true.
-      // If the user did not press Stop, try to restart while still in "listening" intent.
-      if (!intentionalStopRef.current && !busy && !done && !disabled) {
+      if (intentionalStopRef.current) {
+        intentionalStopRef.current = false
+        listeningRef.current = false
+        setListening(false)
+        return
+      }
+      // Browser paused — restart if user still in listening mode
+      if (listeningRef.current && !busy && !done && !disabled) {
         try {
           rec.start()
           return
         } catch {
-          // fall through to finalize
+          /* fall through */
         }
       }
+      listeningRef.current = false
       setListening(false)
-      const text = finalTextRef.current.trim()
-      finalTextRef.current = ''
-      setInterim('')
-      if (intentionalStopRef.current && text) {
-        sendMessage(text)
-      } else if (intentionalStopRef.current && !text) {
-        toast('Aucune parole détectée — réessaie ou écris ta question.', { icon: '🎤' })
-      }
-      intentionalStopRef.current = false
+      if (liveTextRef.current.trim()) commitHeardText()
     }
 
     try {
       rec.start()
-      toast.success('Micro actif — pose ta question, puis appuie sur Stop.', { duration: 2500 })
+      toast.success('Micro actif — parle, puis appuie sur « Stop — envoyer ».', { duration: 2500 })
     } catch (e) {
       console.warn(e)
-      toast.error('Impossible de démarrer le micro — réessaie ou écris ta question.')
+      toast.error('Impossible de démarrer le micro — écris ta question.')
+      listeningRef.current = false
       setListening(false)
       setShowType(true)
     }
@@ -318,8 +325,8 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
       {!started ? (
         <div className="space-y-3 text-center">
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            L’IA joue le rôle de ton interlocuteur selon la consigne ci-dessus. Entraîne-toi à poser des questions claires
-            (qui, quoi, où, quand, pourquoi, combien…).
+            L’IA joue le rôle de ton interlocuteur selon la consigne ci-dessus. Entraîne-toi à poser des questions
+            claires (qui, quoi, où, quand, pourquoi, combien…).
           </p>
           <button type="button" className="btn-primary" disabled={disabled} onClick={startSession}>
             Démarrer la conversation
@@ -373,22 +380,14 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
-                  className={clsx(
-                    'btn-primary flex-1 sm:flex-none',
-                    listening && 'bg-red-600 hover:bg-red-700'
-                  )}
+                  className={clsx('btn-primary flex-1 sm:flex-none', listening && 'bg-red-600 hover:bg-red-700')}
                   disabled={busy || disabled || speaking}
                   onClick={toggleListen}
                 >
                   {listening ? <MicOff size={16} /> : <Mic size={16} />}
                   {listening ? 'Stop — envoyer' : 'Parler (micro)'}
                 </button>
-                <button
-                  type="button"
-                  className="btn-secondary"
-                  onClick={() => setShowType((v) => !v)}
-                  disabled={busy}
-                >
+                <button type="button" className="btn-secondary" onClick={() => setShowType((v) => !v)} disabled={busy}>
                   <Keyboard size={16} /> Écrire
                 </button>
                 <button type="button" className="btn-secondary" onClick={resetSession}>
@@ -397,8 +396,8 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
               </div>
 
               <p className="text-[11px] text-slate-500">
-                Astuce : appuie sur <strong>Parler</strong>, pose ta question clairement, puis <strong>Stop — envoyer</strong>.
-                Sur téléphone ou Safari, préfère <strong>Écrire</strong> si le micro échoue.
+                Appuie sur <strong>Parler</strong>, pose ta question, puis <strong>Stop — envoyer</strong>. Le texte
+                affiché sous « Écoute… » est bien envoyé (même s’il n’est pas encore « final »).
               </p>
 
               {showType && (
@@ -427,7 +426,7 @@ export default function EoInteractiveTache2({ prompt, disabled }) {
               <p className="font-semibold text-emerald-800 dark:text-emerald-200">Session terminée</p>
               <p className="text-emerald-900/80 dark:text-emerald-100/80">
                 Tu as posé {turnsUsed} question{turnsUsed > 1 ? 's' : ''}. Pour une note officielle TCF, utilise le{' '}
-                <strong>mode examen</strong> (enregistrement continu) sur cette même tâche.
+                <strong>mode examen</strong> (enregistrement continu).
               </p>
               <button type="button" className="btn-secondary" onClick={resetSession}>
                 Nouvelle conversation

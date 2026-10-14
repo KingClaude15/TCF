@@ -1,8 +1,6 @@
 // Supabase Edge Function: eo-interactive-turn
 // Deploy: supabase functions deploy eo-interactive-turn
-// Secrets: GROQ_API_KEY (primary), GEMINI_API_KEY (fallback)
-//
-// Role-play for EO Tâche 2 only: AI = interlocuteur answering the candidate's questions.
+// Secrets: GROQ_API_KEY and/or GEMINI_API_KEY
 
 import { serve } from 'https://deno.land/std@0.224.0/http/server.ts'
 
@@ -12,14 +10,24 @@ const corsHeaders = {
 }
 
 const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions'
+
+// Oct 2026 — avoid deprecated / enterprise-only IDs that return 404
 const GROQ_MODELS = [
+  'openai/gpt-oss-20b',
+  'openai/gpt-oss-120b',
+  'meta-llama/llama-4-scout-17b-16e-instruct',
   'llama-3.1-8b-instant',
   'llama-3.3-70b-versatile',
-  'llama3-8b-8192',
 ]
+
+// gemini-2.0-flash is shut down
 const GEMINI_MODELS = [
-  'gemini-2.0-flash',
   'gemini-2.5-flash',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash-lite',
+  'gemini-flash-latest',
   'gemini-1.5-flash',
 ]
 
@@ -39,14 +47,14 @@ ${sujetPrompt || '(situation non précisée)'}
 ---
 
 RÈGLES :
-1. Tu n'es PAS l'examinateur qui note. Tu es la personne à qui le candidat pose des questions (collègue, responsable, ami, agent, etc. selon la consigne).
-2. Réponds UNIQUEMENT en français, à l'oral naturel (phrases courtes, 1 à 3 phrases max).
-3. Donne des informations utiles et cohérentes avec la situation, sans tout dévoiler d'un coup — encourage le candidat à poser d'autres questions.
-4. Si la question est hors sujet, recentre poliment sur la situation.
-5. Si le message du candidat est vide, inaudible ou hors français, demande poliment de reformuler.
-6. Ne donne PAS de correction grammaticale pendant le dialogue (sauf si on te le demande explicitement en fin de session).
-7. Ne révèle pas que tu es une IA. Reste dans ton personnage.
-8. Pas de markdown, pas de listes à puces : texte oral simple pour synthèse vocale.`
+1. Tu n'es PAS l'examinateur qui note. Tu es la personne à qui le candidat pose des questions (selon la consigne).
+2. Réponds UNIQUEMENT en français, à l'oral naturel (1 à 3 phrases max).
+3. Donne des infos utiles sans tout dévoiler d'un coup.
+4. Si hors sujet, recentre poliment.
+5. Si message vide ou incompréhensible, demande de reformuler.
+6. Pas de correction grammaticale pendant le dialogue.
+7. Ne révèle pas que tu es une IA.
+8. Pas de markdown : texte oral simple pour synthèse vocale.`
 }
 
 serve(async (req) => {
@@ -120,14 +128,14 @@ serve(async (req) => {
           })
           clearTimeout(timeout)
           if (!res.ok) {
+            const errBody = (await res.text()).slice(0, 100)
             errors.push(`groq:${model}:${res.status}`)
+            console.error('groq fail', model, res.status, errBody)
             continue
           }
           const json = await res.json()
           const text = json?.choices?.[0]?.message?.content
-          if (text && String(text).trim()) {
-            reply = String(text).trim()
-          }
+          if (text && String(text).trim()) reply = String(text).trim()
         } catch (e) {
           errors.push(`groq:${model}:${(e as Error).message}`)
         }
@@ -156,14 +164,14 @@ serve(async (req) => {
             }),
           })
           if (!res.ok) {
+            const errBody = (await res.text()).slice(0, 100)
             errors.push(`gemini:${model}:${res.status}`)
+            console.error('gemini fail', model, res.status, errBody)
             continue
           }
           const json = await res.json()
           const text = json?.candidates?.[0]?.content?.parts?.[0]?.text
-          if (text && String(text).trim()) {
-            reply = String(text).trim()
-          }
+          if (text && String(text).trim()) reply = String(text).trim()
         } catch (e) {
           errors.push(`gemini:${model}:${(e as Error).message}`)
         }
@@ -171,19 +179,14 @@ serve(async (req) => {
     }
 
     if (!reply) {
+      console.error('eo-interactive-turn all failed', errors)
       return jsonResponse({
         error: 'Impossible de générer une réponse pour le moment. Réessaie.',
-        details: errors.slice(0, 5),
+        details: errors.slice(0, 8),
       }, 502)
     }
 
-    // Strip markdown-ish for TTS
-    reply = reply
-      .replace(/\*\*/g, '')
-      .replace(/^#+\s*/gm, '')
-      .replace(/^[-*]\s+/gm, '')
-      .trim()
-
+    reply = reply.replace(/\*\*/g, '').replace(/^#+\s*/gm, '').replace(/^[-*]\s+/gm, '').trim()
     return jsonResponse({ reply })
   } catch (e) {
     console.error('eo-interactive-turn', e)
