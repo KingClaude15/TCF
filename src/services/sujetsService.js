@@ -1,5 +1,15 @@
 import { supabase } from '../lib/supabaseClient'
 
+/** Prefer explicit title, else Tâche 3 theme, else Sujet N. */
+export function sujetDisplayTitle(sujet) {
+  if (!sujet) return ''
+  const title = (sujet.title || '').trim()
+  if (title) return title
+  const theme = (sujet.tache3_theme || '').trim()
+  if (theme) return theme
+  return `Sujet ${sujet.sujet_number ?? ''}`
+}
+
 const TASK_BOUNDS = {
   1: { min: 60, max: 120 },
   2: { min: 120, max: 150 },

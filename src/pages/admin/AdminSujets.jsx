@@ -2,7 +2,7 @@ import { toastError } from '../../lib/errorMessages'
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useAuth } from '../../context/AuthContext'
-import { listAllSujets, createSujet, updateSujet, deleteSujet, getNextSujetNumber } from '../../services/sujetsService'
+import { listAllSujets, createSujet, updateSujet, deleteSujet, getNextSujetNumber, sujetDisplayTitle } from '../../services/sujetsService'
 import Modal from '../../components/ui/Modal'
 import EmptyState from '../../components/ui/EmptyState'
 import { Plus, Pencil, Trash2, FileText, Loader2, EyeOff, Eye } from 'lucide-react'
@@ -10,6 +10,7 @@ import clsx from 'clsx'
 
 const EMPTY_FORM = {
   sujet_number: '',
+  title: '',
   tache1_prompt: '',
   tache1_min: 60,
   tache1_max: 120,
@@ -99,11 +100,18 @@ export default function AdminSujets() {
         <EmptyState icon={FileText} title="Aucun sujet" description="Crée le premier sujet EE pour que les étudiants puissent s'entraîner." />
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {sujets.map((sujet) => (
+          {[...sujets]
+            .sort((a, b) => sujetDisplayTitle(a).localeCompare(sujetDisplayTitle(b), 'fr', { sensitivity: 'base' }))
+            .map((sujet) => (
             <div key={sujet.id} className="card flex flex-col gap-2 p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-bold">Sujet {sujet.sujet_number}</span>
-                <span className={clsx('rounded-full px-2 py-0.5 text-[10px] font-semibold', sujet.is_published ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-400 dark:bg-slate-800')}>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <span className="text-sm font-bold">Sujet {sujet.sujet_number}</span>
+                  <p className="mt-0.5 line-clamp-2 text-sm font-semibold text-brand-700 dark:text-brand-300">
+                    {sujetDisplayTitle(sujet)}
+                  </p>
+                </div>
+                <span className={clsx('shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold', sujet.is_published ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-slate-100 text-slate-400 dark:bg-slate-800')}>
                   {sujet.is_published ? 'Publié' : 'Brouillon'}
                 </span>
               </div>
@@ -164,8 +172,10 @@ function SujetFormModal({ open, onClose, initial, userId, onSaved }) {
     e.preventDefault()
     setSaving(true)
     try {
+      const theme = (form.tache3_theme || '').trim()
       const payload = {
         sujet_number: Number(form.sujet_number),
+        title: (form.title || '').trim() || theme || null,
         tache1_prompt: form.tache1_prompt,
         tache1_min: Number(form.tache1_min),
         tache1_max: Number(form.tache1_max),
@@ -220,9 +230,32 @@ function SujetFormModal({ open, onClose, initial, userId, onSaved }) {
           </div>
         </fieldset>
 
+        <div>
+          <label className="mb-1 block text-xs font-semibold text-slate-500">Titre affiché (liste étudiants / admin)</label>
+          <input
+            className="input-field"
+            placeholder="Par défaut = thème de la Tâche 3"
+            value={form.title || ''}
+            onChange={(e) => set('title', e.target.value)}
+          />
+          <p className="mt-1 text-[11px] text-slate-400">Si vide, le thème Tâche 3 est utilisé comme titre pour le tri.</p>
+        </div>
+
         <fieldset className="space-y-3 rounded-lg border border-slate-200 p-3 dark:border-slate-700">
           <legend className="px-1 text-xs font-bold uppercase text-brand-600">Tâche 3 — Texte argumentatif</legend>
-          <input required className="input-field" placeholder="Thème (ex: Le télétravail généralisé)" value={form.tache3_theme} onChange={(e) => set('tache3_theme', e.target.value)} />
+          <input
+            required
+            className="input-field"
+            placeholder="Thème (ex: Le télétravail généralisé)"
+            value={form.tache3_theme}
+            onChange={(e) => {
+              const v = e.target.value
+              set('tache3_theme', v)
+              if (!(form.title || '').trim() || form.title === form.tache3_theme) {
+                set('title', v)
+              }
+            }}
+          />
           <textarea required rows={3} className="input-field" placeholder="Document 1..." value={form.tache3_doc1} onChange={(e) => set('tache3_doc1', e.target.value)} />
           <textarea required rows={3} className="input-field" placeholder="Document 2..." value={form.tache3_doc2} onChange={(e) => set('tache3_doc2', e.target.value)} />
           <div className="grid grid-cols-2 gap-3">

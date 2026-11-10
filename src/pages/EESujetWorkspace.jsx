@@ -4,7 +4,7 @@ import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { ArrowLeft, Sparkles, Loader2, CheckCircle2, RotateCcw, Clock, AlertTriangle, Lock, Download, BookOpen} from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
-import { getSujetByNumber, sujetToTasks, encodeTopicNumber } from '../services/sujetsService'
+import {getSujetByNumber, sujetToTasks, encodeTopicNumber, sujetDisplayTitle} from '../services/sujetsService'
 import { saveDraft, getEeSubmission, submitForEvaluation, retakeSujet, retakeTask } from '../services/eeService'
 import { markDayModule, getActiveDay } from '../services/progressService'
 import { getActiveEvaluation } from '../services/evaluationLockService'
@@ -494,6 +494,9 @@ export default function EESujetWorkspace() {
 
         <div>
           <span className="badge bg-ee-light text-ee-dark dark:bg-pink-950 dark:text-pink-300">Sujet {sujet.sujet_number}</span>
+          {sujetDisplayTitle(sujet) ? (
+            <span className="text-sm font-semibold text-slate-700 dark:text-slate-200">{sujetDisplayTitle(sujet)}</span>
+          ) : null}
           <h2 className="mt-2 font-heading text-xl font-bold text-ink-900 dark:text-white">Résultats</h2>
           <p className="text-sm text-slate-500 dark:text-slate-400">
             {phase === 'closed-empty' ? "Le temps est écoulé et aucune réponse n'a été soumise." : 'Ce sujet est terminé.'}
