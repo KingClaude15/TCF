@@ -100,9 +100,7 @@ export default function AdminSujets() {
         <EmptyState icon={FileText} title="Aucun sujet" description="Crée le premier sujet EE pour que les étudiants puissent s'entraîner." />
       ) : (
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[...sujets]
-            .sort((a, b) => sujetDisplayTitle(a).localeCompare(sujetDisplayTitle(b), 'fr', { sensitivity: 'base' }))
-            .map((sujet) => (
+          {sujets.map((sujet) => (
             <div key={sujet.id} className="card flex flex-col gap-2 p-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">

@@ -66,10 +66,6 @@ export default function EE() {
 
   if (loading) return <div className="h-64 animate-pulse rounded-xl2 bg-slate-200 dark:bg-slate-800" />
 
-  const sortedSujets = [...sujets].sort((a, b) =>
-    sujetDisplayTitle(a).localeCompare(sujetDisplayTitle(b), 'fr', { sensitivity: 'base' })
-  )
-
   const byTopicNumber = new Map(submissions.map((s) => [s.topic_number, s]))
   const scores = submissions
     .map((s) => s.ai_feedback?.[0]?.estimated_score)
@@ -164,7 +160,7 @@ export default function EE() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {sortedSujets.map((sujet) => (
+              {sujets.map((sujet) => (
                 <div key={`practice-${sujet.id}`} className="card flex flex-col gap-2.5 p-4">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
@@ -264,7 +260,7 @@ export default function EE() {
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {sortedSujets.map((sujet) => {
+              {sujets.map((sujet) => {
                 const taskStates = [1, 2, 3].map((t) => byTopicNumber.get(encodeTopicNumber(sujet.sujet_number, t)))
                 const doneCount = taskStates.filter((s) => s?.status === 'evaluated').length
                 const startedCount = taskStates.filter((s) => s).length
