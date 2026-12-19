@@ -41,6 +41,11 @@ export default function CE() {
   useEffect(() => {
     listPublishedCeSeries()
       .then(setBank)
+      .catch((err) => {
+        console.error('CE series load failed', err)
+        toastError(err, 'Impossible de charger les séries CE')
+        setBank([])
+      })
       .finally(() => setBankLoading(false))
   }, [])
 

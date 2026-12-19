@@ -11,6 +11,7 @@ import { markDayModule, getActiveDay } from '../services/progressService'
 import { computeWeightedPoints, coCeScoreToCecr, CO_CE_MAX_POINTS } from '../lib/tcfScoring'
 import { CEFR_BAND_STYLES } from '../lib/cecrBands'
 import { CE_SERIE_1_QUESTIONS } from '../data/ceSerie1Questions'
+import { CE_SERIE_2_QUESTIONS } from '../data/ceSerie2Questions'
 
 /** Official-style numbering for CE items in a 39-question series */
 const DISPLAY_OFFSET = 40
@@ -32,9 +33,15 @@ export default function CEQuiz() {
   const questions = useMemo(() => {
     const raw = series?.questions || []
     // Prefer rich local labels for série 1 when DB still has A/B/C/D placeholders
-    if (Number(seriesNumber) === 1 && CE_SERIE_1_QUESTIONS?.length) {
+    const localBank =
+      Number(seriesNumber) === 1 && CE_SERIE_1_QUESTIONS?.length
+        ? CE_SERIE_1_QUESTIONS
+        : Number(seriesNumber) === 2 && CE_SERIE_2_QUESTIONS?.length
+          ? CE_SERIE_2_QUESTIONS
+          : null
+    if (localBank) {
       return raw.map((q, i) => {
-        const local = CE_SERIE_1_QUESTIONS[i]
+        const local = localBank[i]
         if (!local) return q
         const opts = q.options || []
         const isPlaceholder =
@@ -47,6 +54,7 @@ export default function CEQuiz() {
           options: isPlaceholder ? local.options : q.options,
           correct_index: typeof q.correct_index === 'number' ? q.correct_index : local.correct_index,
           image: q.image || local.image,
+          image_crop: q.image_crop || local.image_crop,
         }
       })
     }
@@ -268,7 +276,7 @@ export default function CEQuiz() {
                   <img
                     src={q.image}
                     alt={`Document ${displayNum}`}
-                    className="mx-auto max-h-[260px] w-auto max-w-full object-contain"
+                    className={clsx("mx-auto w-auto max-w-full object-contain", q?.image_crop === "full" ? "max-h-[420px]" : "max-h-[260px]")}
                   />
                 </div>
               ) : (
