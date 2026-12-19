@@ -55,6 +55,7 @@ export default function CEQuiz() {
           options: isPlaceholder ? local.options : q.options,
           correct_index: typeof q.correct_index === 'number' ? q.correct_index : local.correct_index,
           image: q.image || local.image,
+          document: q.document || local.document,
           image_crop: q.image_crop || local.image_crop,
         }
       })

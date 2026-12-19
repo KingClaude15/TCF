@@ -1,4 +1,4 @@
-/** CE Série 2 — teacher pack (images in /public/ce/serie-2/) */
+/** CE Série 2 — teacher pack */
 export const CE_SERIE_2_QUESTIONS = [
   {
     "id": "ce2-q1",
@@ -11,7 +11,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Pour réserver une place dans un camping."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Chère Mamie,\n\nCet été, j'ai pris le bateau pour l'île d'Arz, en Bretagne. J'y ai fait du camping, j'ai profité des belles plages et j'ai mangé des crêpes bretonnes délicieuses ! J'ai rencontré Benjamin et ses copains. Nous avons fait du vélo ensemble, c'était super ! Je t'embrasse !\n\nLaura"
   },
   {
     "id": "ce2-q2",
@@ -24,7 +25,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Voir un docteur à distance."
     ],
     "correct_index": 3,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Sur le site Internet www.medico.fr, vous pouvez prendre rendez-vous rapidement avec un professionnel de santé. Vous pouvez aussi télécharger gratuitement l'application sur votre téléphone et avoir une consultation vidéo de chez vous."
   },
   {
     "id": "ce2-q3",
@@ -37,7 +39,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De trouver une recette."
     ],
     "correct_index": 0,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Thierry,\n\nPeux-tu passer à la boulangerie et prendre du pain pour le dîner ?\n\nBisous,\nMichèle."
   },
   {
     "id": "ce2-q4",
@@ -50,7 +53,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Des guides pour des visites de la ville."
     ],
     "correct_index": 0,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Vous souhaitez participer au festival des arts de la rue « Tours dans la rue » ?\n\nNous recherchons des personnes bénévoles pour s'occuper de l'organisation des concerts et spectacles du 31 mai au 2 juin.\nRenseignez-vous à la mairie de Tours.\nfestival-arts-rue@mairie-tours.com"
   },
   {
     "id": "ce2-q5",
@@ -63,7 +67,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Une location de voiture."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Résidence Bellevue\nRue de l'Océan — 25013 Mer Sur l'Isle\n\nFacture N°13\nEntreprise Jolifleur Bruxelles\n\nDésignation :\n• Nuit + petit déjeuner (3 nuits) à 250,00 euros\n• Parking sécurisé — gratuit\n\nMerci pour votre visite."
   },
   {
     "id": "ce2-q6",
@@ -76,7 +81,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Réparer de vieilles bicyclettes."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "ASSOCIATION En route pour l'école\n\nPour 92 euros, aidez des enfants à aller à l'école !\nPour beaucoup d'entre eux le collège est très loin : ils se lèvent très tôt et rentrent tard.\nAvec une bicyclette, ils pourraient y aller plus facilement.\nFaites un don à notre association pour leur offrir une bicyclette !"
   },
   {
     "id": "ce2-q7",
@@ -89,7 +95,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De prendre des cours de langue."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Vous parlez arabe, chinois, espagnol, etc. ?\nParticipez au pique-nique international et faites connaissance avec des étudiants du monde entier !\nPréparez quelque chose à manger, les boissons sont offertes !\nRendez-vous au Jardin des Plantes, en face de l'université, le 25 mai."
   },
   {
     "id": "ce2-q8",
@@ -102,7 +109,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Pour remercier son amie."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Salut Lucie,\n\nJe t'écris de l'île d'Yeu où je passe une semaine formidable : plage, mer, soleil et surtout beaucoup de calme et de repos. J'espère que tu vas bien, à bientôt.\nJe t'embrasse,\n\nAgathe."
   },
   {
     "id": "ce2-q9",
@@ -115,7 +123,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De voir un spectacle."
     ],
     "correct_index": 2,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Studio Céline\n\nL'école de danse « Studio Céline » ouvre ses portes au public le 16 septembre.\nC'EST GRATUIT : venez essayer nos cours toute la journée.\nAu programme : salsa, tango, danse moderne et un goûter (boissons et gâteaux) !"
   },
   {
     "id": "ce2-q10",
@@ -128,7 +137,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Prévoir de nouveaux moyens de transport."
     ],
     "correct_index": 2,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "La commune de Saint-Brieuc participe au concours Europan sur le thème « De la gare à la mer ».\nDe jeunes architectes ont imaginé la ville de demain, avec de nouveaux espaces publics, un meilleur partage de l'espace entre piétons, vélos et véhicules.\nLes gagnants présenteront leur projet aux habitants qui choisiront le plus intéressant."
   },
   {
     "id": "ce2-q11",
@@ -141,7 +151,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De passer une nuit sous la tente."
     ],
     "correct_index": 0,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Vous souhaitez vivre une expérience qui sort de l'ordinaire ?\nRéservez une nuit dans l'une de nos maisons dans les arbres !\nIntérieur confortable, sensation d'aventure, réveil aux bruits de la nature, tout est prévu pour un séjour inoubliable !"
   },
   {
     "id": "ce2-q12",
@@ -154,7 +165,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De remplir un formulaire"
     ],
     "correct_index": 0,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "CuisineAZ.com vous propose de gagner des appareils de cuisine qui facilitent la vie !\nN'hésitez pas, allez sur notre site, c'est gratuit !\nBonne chance !"
   },
   {
     "id": "ce2-q13",
@@ -167,7 +179,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De respecter les règles de sécurité"
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Chers collègues,\n\nVeuillez rendre au plus tard vendredi midi votre feuille de demande de congés.\nNous vous rappelons qu'il est essentiel pour le bon fonctionnement de notre société pendant la période estivale et pour satisfaire toutes vos demandes que ces feuilles soient dûment complétées et remises le plus tôt possible à votre responsable.\nNous vous remercions de votre collaboration et nous vous souhaitons une bonne semaine.\n\nLa direction des ressources humaines."
   },
   {
     "id": "ce2-q14",
@@ -180,7 +193,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Remercier les locataires"
     ],
     "correct_index": 0,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Message aux locataires :\n\nJérôme, notre gardien, part bientôt à la retraite. Nous avons besoin d'aide pour préparer sa soirée de départ samedi à 20 h (décoration, cuisine...).\nSi vous voulez participer, appelez-nous au 07 34 34 21 09.\n\nLes voisins du premier étage."
   },
   {
     "id": "ce2-q15",
@@ -193,7 +207,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Transporter des personnes"
     ],
     "correct_index": 3,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Vous avez besoin d'aller à l'aéroport de Marseille ? Le parking coûte trop cher ? Avec notre société, payez seulement le nombre de kilomètres nécessaires.\nAppelez-nous tous les jours, 24 h sur 24."
   },
   {
     "id": "ce2-q16",
@@ -206,7 +221,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Il se trouve en plein centre-ville."
     ],
     "correct_index": 1,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Notre hôtel vous offre 5 chambres de charme.\nSitué à 5 minutes seulement du centre-ville, il vous permettra d'explorer les principaux sites touristiques à pied ou à vélo. Chaque chambre est équipée de la TV par câble et de l'air conditionné."
   },
   {
     "id": "ce2-q17",
@@ -219,7 +235,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "De traiter seul des affections bénignes."
     ],
     "correct_index": 3,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Mal de tête, de ventre ou de dos, allergies... Combien de fois ces petits désagréments du quotidien vous ont-ils conduit à consulter votre médecin ? Un neurochirurgien parisien a imaginé une application capable de fournir un pré-diagnostic et de conseiller la personne sur la marche à suivre à partir d'une série de questions. « Bien sûr, il ne s'agit pas de remplacer les médecins généralistes ou les spécialistes », rassure le créateur. L'idée est simplement de faire un tri entre les petits maux du quotidien, qui peuvent être traités par les gens eux-mêmes, et les maladies plus graves qui nécessitent une visite médicale.\n\n(D'après Sciences Humaines)"
   },
   {
     "id": "ce2-q18",
@@ -232,7 +249,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Les personnes qui y travaillent."
     ],
     "correct_index": 3,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Depuis 1997, des passionnés construisent un château fort en utilisant exclusivement les techniques du Moyen Âge. Devenu célèbre, le chantier de Guédelon accueille 300 000 visiteurs annuels. Qui sont les bâtisseurs de ce monument sorti du passé ?\nHajera Mohammad, qui les a rencontrés pour France Inter, interroge ces artisans. Dans son reportage, la star n'est pas le château mais ceux qui le construisent, et qui racontent leur envie d'exercer un métier manuel. Beaucoup de bénévoles parisiens se joignent pour quelques jours à cette entreprise où tout prend plus de temps que dans la vie moderne."
   },
   {
     "id": "ce2-q19",
@@ -245,7 +263,8 @@ export const CE_SERIE_2_QUESTIONS = [
       "Le pilote s'est trompé de destination."
     ],
     "correct_index": 2,
-    "image_crop": "full"
+    "image_crop": "full",
+    "document": "Par une erreur d'inattention en réservant leurs billets via Internet, trois touristes étrangers ont découvert la campagne verdoyante de Rodez, en France, au lieu des plages ensoleillées de Rhodes, en Grèce. Ils ont en effet confondu les deux destinations.\nIls ont donc pris l'avion pour se rendre sur l'île grecque et c'est avec surprise qu'ils ont atterri dans l'Aveyron.\n« C'est joli aussi, mais il n'y a pas la mer ! »\nSelon l'aéroport, une dizaine de touristes vivent ce type d'aventure chaque année."
   },
   {
     "id": "ce2-q20",
