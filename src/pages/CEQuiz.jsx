@@ -29,7 +29,6 @@ export default function CEQuiz() {
   const [current, setCurrent] = useState(0)
   const [answers, setAnswers] = useState({})
   const [secondsLeft, setSecondsLeft] = useState(EXAM_DURATION_SEC)
-  const [brokenImages, setBrokenImages] = useState({})
 
   const questions = useMemo(() => {
     const raw = series?.questions || []
@@ -51,12 +50,12 @@ export default function CEQuiz() {
         const textPlaceholder = !q.text || /^Question\s*\d+$/i.test(q.text)
         return {
           ...q,
-          text: textPlaceholder ? local.text : q.text,
-          options: isPlaceholder ? local.options : q.options,
+          text: textPlaceholder ? local.text : (q.text || local.text),
+          options: isPlaceholder ? local.options : (q.options || local.options),
           correct_index: typeof q.correct_index === 'number' ? q.correct_index : local.correct_index,
-          image: q.image || local.image,
-          document: q.document || local.document,
-          image_crop: q.image_crop || local.image_crop,
+          // Text-only série 2: prefer document, do not keep stale image paths from DB
+          image: local.image || q.image,
+          document: local.document || q.document,
         }
       })
     }
@@ -160,9 +159,6 @@ export default function CEQuiz() {
           <h3 className="mb-3 font-heading text-base font-bold text-ink-900 dark:text-white">
             Corrigé détaillé
           </h3>
-          <p className="mb-3 text-xs text-slate-500">
-            Les bonnes réponses sont affichées uniquement ici, après la fin de la série.
-          </p>
           <div className="space-y-3">
             {questions.map((qq, idx) => {
               const n = DISPLAY_OFFSET + idx
@@ -276,33 +272,25 @@ export default function CEQuiz() {
           {/* Document — centered card like exam software */}
           <div className="mb-8 flex flex-1 items-start justify-center pt-2 sm:pt-6">
             <div className="w-full max-w-2xl">
-              {q?.image && !brokenImages[q.id] ? (
-                <div className="mx-auto overflow-hidden rounded-xl border-[3px] border-slate-200 bg-white px-4 py-4 shadow-sm dark:border-slate-600 dark:bg-white sm:px-8 sm:py-8">
+              {q?.document ? (
+                <div className="mx-auto max-w-2xl rounded-xl border-[3px] border-slate-200 bg-white px-6 py-8 shadow-sm dark:border-slate-600 dark:bg-slate-900">
+                  <p className="whitespace-pre-line text-left font-serif text-base leading-relaxed text-slate-900 dark:text-slate-100">
+                    {q.document}
+                  </p>
+                </div>
+              ) : q?.image ? (
+                <div className="mx-auto overflow-hidden rounded-xl border-[3px] border-slate-200 bg-white px-8 py-8 shadow-sm dark:border-slate-600 dark:bg-white">
                   <img
                     src={q.image}
                     alt={`Document ${displayNum}`}
-                    className={clsx(
-                      'mx-auto w-auto max-w-full object-contain',
-                      q?.image_crop === 'full' ? 'max-h-[min(70vh,520px)]' : 'max-h-[260px]'
-                    )}
-                    onError={() =>
-                      setBrokenImages((prev) => (prev[q.id] ? prev : { ...prev, [q.id]: true }))
-                    }
+                    className="mx-auto max-h-[260px] w-auto max-w-full object-contain"
                   />
                 </div>
               ) : (
-                <div className="mx-auto max-w-2xl rounded-xl border-[3px] border-slate-200 bg-white px-6 py-8 shadow-sm dark:border-slate-600 dark:bg-slate-900">
-                  {q?.document ? (
-                    <p className="whitespace-pre-line font-serif text-base leading-relaxed text-slate-900 dark:text-slate-100">
-                      {q.document}
-                    </p>
-                  ) : (
-                    <p className="text-center text-sm text-slate-500">
-                      Document image introuvable ({q?.image || '—'}).
-                      <br />
-                      Déploie le dossier <code className="text-xs">public/ce/serie-2/</code> puis rafraîchis.
-                    </p>
-                  )}
+                <div className="mx-auto rounded-xl border-[3px] border-slate-200 bg-white px-8 py-10 text-center shadow-sm">
+                  <p className="whitespace-pre-line font-serif text-lg leading-relaxed text-slate-900">
+                    {series.passage_text || '—'}
+                  </p>
                 </div>
               )}
             </div>
@@ -402,10 +390,9 @@ export default function CEQuiz() {
                   className={clsx(
                     'flex h-9 items-center justify-center rounded-md text-xs font-bold transition-colors',
                     isCurrent && 'ring-2 ring-sky-500 ring-offset-1',
-                    // Neutral only during the test — never green (green = correct, only after Fin)
                     answered
-                      ? 'bg-sky-500 text-white'
-                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                      ? 'bg-emerald-400 text-emerald-950'
+                      : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                   )}
                 >
                   {n}
@@ -414,8 +401,7 @@ export default function CEQuiz() {
             })}
           </div>
           <p className="mt-3 text-[10px] leading-relaxed text-slate-400">
-            Clique une option pour répondre. Tu peux changer à tout moment.
-            Les bonnes réponses ne s&apos;affichent qu&apos;après avoir cliqué sur Fin.
+            Clique une lettre pour répondre. Tu peux changer avant Fin.
           </p>
         </aside>
       </div>
