@@ -1,100 +1,100 @@
-/** CE Série 2 — exact teacher transcription (text-only, no invented content) */
+/** CE Série 2 — pack professeur (Maigret, Youenn, …) text-only */
 export const CE_SERIE_2_QUESTIONS = [
   {
     "id": "ce2-q1",
-    "text": "Où est invitée Justine ?",
-    "document": "Objet : Nouveau message\nMessage :\nSalut Justine,\nEst-ce que tu es libre samedi ?\nJ'organise une soirée pour mes 25 ans.\nCe sera chez moi à partir de 20h. Il y aura de la musique et on pourra danser.\nBastien\nPS : est-ce que tu pourrais apporter un gâteau ?",
+    "text": "Pourquoi est-ce que Laura écrit ?",
+    "document": "Chère Mamie,\n\nCet été, j'ai pris le bateau pour l'île d'Arz, en Bretagne. J'y ai fait du camping, j'ai profité des belles plages et j'ai mangé des crêpes bretonnes délicieuses ! J'ai rencontré Benjamin et ses copains. Nous avons fait du vélo ensemble, c'était super ! Je t'embrasse !\n\nLaura",
     "options": [
-      "À un cours de pâtisserie",
-      "À un déjeuner chez un ami",
-      "À une fête d'anniversaire",
-      "À une sortie en discothèque"
+      "Pour proposer une promenade en bateau.",
+      "Pour raconter son séjour en Bretagne.",
+      "Pour répondre à son cousin Benjamin.",
+      "Pour réserver une place dans un camping."
     ],
-    "correct_index": 2
+    "correct_index": 1
   },
   {
     "id": "ce2-q2",
-    "text": "Pourquoi est-ce que Laura attend Mathilde ?",
-    "document": "Nouveau message\nMathilde,\nJe t'attends devant l'entrée du stade rue Victor Hugo.\nFais vite, le match va commencer !\nLaura",
+    "text": "Qu'est-ce qu'on peut faire sur ce site Internet ?",
+    "document": "Sur le site Internet www.medico.fr, vous pouvez prendre rendez-vous rapidement avec un professionnel de santé. Vous pouvez aussi télécharger gratuitement l'application sur votre téléphone et avoir une consultation vidéo de chez vous.",
     "options": [
-      "Pour aller visiter un musée.",
-      "Pour participer à un concours.",
-      "Pour prendre un café ensemble.",
-      "Pour voir un événement sportif."
+      "Commander des médicaments.",
+      "Demander un remboursement.",
+      "Lire des résultats d'analyse.",
+      "Voir un docteur à distance."
     ],
     "correct_index": 3
   },
   {
     "id": "ce2-q3",
-    "text": "Que doit faire Jean ?",
-    "document": "Jean n'oublie pas d'aller chercher les enfants à l'école !\nJ'ai rendez-vous jusqu'à 17h.\nBisous\nClaudia",
+    "text": "Qu'est-ce que Michèle demande à Thierry ?",
+    "document": "Thierry,\n\nPeux-tu passer à la boulangerie et prendre du pain pour le dîner ?\n\nBisous,\nMichèle.",
     "options": [
-      "Aller à une réunion.",
-      "Déjeuner avec Claudia.",
-      "S'occuper des enfants.",
-      "Téléphoner à l'école."
+      "De faire un achat.",
+      "De préparer un repas.",
+      "De réserver un restaurant.",
+      "De trouver une recette."
     ],
-    "correct_index": 2
+    "correct_index": 0
   },
   {
     "id": "ce2-q4",
-    "text": "Qu'est-ce que ces élèves font avec les cartes postales ?",
-    "document": "Des élèves français ont envoyé un message sur internet afin de recevoir des cartes postales du monde entier. Ils ont reçu 8000 réponses.\nL'instituteur explique :\n« En classe, les élèves cherchent d'où viennent les cartes et ils découvrent des capitales et des pays. »",
+    "text": "Qu'est-ce qu'on recherche ?",
+    "document": "Vous souhaitez participer au festival des arts de la rue « Tours dans la rue » ?\n\nNous recherchons des personnes bénévoles pour s'occuper de l'organisation des concerts et spectacles du 31 mai au 2 juin.\nRenseignez-vous à la mairie de Tours.\nfestival-arts-rue@mairie-tours.com",
     "options": [
-      "Ils apprennent la géographie.",
-      "Ils invitent des amis à l'école.",
-      "Ils pratiquent des langues étrangères.",
-      "Ils préparent un voyage de classe."
+      "De l'aide pour un événement.",
+      "De l'argent pour un concours.",
+      "Des artistes pour monter sur scène.",
+      "Des guides pour des visites de la ville."
     ],
     "correct_index": 0
   },
   {
     "id": "ce2-q5",
-    "text": "Qu'est-ce qu'on peut faire dans ce salon ?",
-    "document": "Salon gastronomique le 17 mars.\nVenez à la rencontre des agriculteurs, producteurs et chefs de votre région !\nVous pourrez discuter avec eux et goûter leurs délicieux produits :\npommes, fromages, beurre, miel, etc. !\nParticipez au concours de la meilleure recette !",
+    "text": "Que doit payer l'entreprise Jolifleur ?",
+    "document": "Résidence Bellevue\nRue de l'Océan — 25013 Mer Sur l'Isle\n\nFacture N°13\nEntreprise Jolifleur Bruxelles\n\nDésignation :\n• Nuit + petit déjeuner (3 nuits) à 250,00 euros\n• Parking sécurisé — gratuit\n\nMerci pour votre visite.",
     "options": [
-      "Découvrir la nourriture locale.",
-      "Gagner un repas traditionnel.",
-      "Prendre un cours de cuisine.",
-      "Visiter une ferme française."
+      "Un repas au restaurant.",
+      "Un séjour à l'hôtel.",
+      "Une commande de matériel.",
+      "Une location de voiture."
     ],
-    "correct_index": 0
+    "correct_index": 1
   },
   {
     "id": "ce2-q6",
-    "text": "Que demande Cannelle à son amie ?",
-    "document": "De : cannelle@ello.com\nÀ: Elke@mail.com\nSalut Elke,\nC'est bientôt la fête de nos 20 ans de mariage !\nBeaucoup d'invités viendront avec leurs enfants.\nComme tu adores les petits, pourrais-tu t'occuper d'eux en journée ? Quand ils seront couchés, nous pourrons danser tous ensemble !\nMerci, bisous.\nCannelle",
+    "text": "Qu'est-ce que cette association voudrait faire ?",
+    "document": "ASSOCIATION En route pour l'école\n\nPour 92 euros, aidez des enfants à aller à l'école !\nPour beaucoup d'entre eux le collège est très loin : ils se lèvent très tôt et rentrent tard.\nAvec une bicyclette, ils pourraient y aller plus facilement.\nFaites un don à notre association pour leur offrir une bicyclette !",
     "options": [
-      "D'écrire aux invités.",
-      "D'organiser la fête.",
-      "De garder des enfants.",
-      "De préparer des danses."
+      "Aider des familles en difficulté.",
+      "Donner un vélo à des élèves.",
+      "Ouvrir de nouveaux collèges.",
+      "Réparer de vieilles bicyclettes."
     ],
-    "correct_index": 2
+    "correct_index": 1
   },
   {
     "id": "ce2-q7",
-    "text": "Quelle information donne ce message ?",
-    "document": "Bonjour,\nVotre colis vous attend dans votre magasin pendant sept jours. Allez à l'accueil où vous présenterez ce courriel. Si vous n'avez pas le temps de passer, vous pouvez demander un envoi à domicile sur www.envoyez-moi.com\nMerci pour votre confiance.",
+    "text": "Qu'est-ce que cette annonce propose ?",
+    "document": "Vous parlez arabe, chinois, espagnol, etc. ?\nParticipez au pique-nique international et faites connaissance avec des étudiants du monde entier !\nPréparez quelque chose à manger, les boissons sont offertes !\nRendez-vous au Jardin des Plantes, en face de l'université, le 25 mai.",
     "options": [
-      "La boutique est fermée.",
-      "La commande est arrivée.",
-      "La facture est disponible.",
-      "La livraison est en retard."
+      "D'apprendre à cuisiner des plats.",
+      "De faire de nouvelles rencontres.",
+      "De faire une promenade dans un parc.",
+      "De prendre des cours de langue."
     ],
     "correct_index": 1
   },
   {
     "id": "ce2-q8",
-    "text": "Dans ce message, que propose-t-on aux étudiants ?",
-    "document": "Chers étudiants,\nNous avons le plaisir de vous informer que notre centre vous offre moins 10% sur le prix de ses cours de français. Vous pouvez bénéficier de cette offre spéciale pour un stage d'une ou plusieurs semaines de juin à septembre.\nVous trouverez le calendrier et le programme des formations sur notre site :\nwww.coursdefrancais.org\nCordialement,\nLa responsable des cours",
+    "text": "Pourquoi Agathe écrit-elle ?",
+    "document": "Salut Lucie,\n\nJe t'écris de l'île d'Yeu où je passe une semaine formidable : plage, mer, soleil et surtout beaucoup de calme et de repos. J'espère que tu vas bien, à bientôt.\nJe t'embrasse,\n\nAgathe.",
     "options": [
-      "Une formation adaptée pendant les vacances.",
-      "Une grande variété de cours intensifs.",
-      "Une promotion spéciale pour un voyage.",
-      "Une réduction sur des stages pendant l'été."
+      "Pour annoncer son déménagement.",
+      "Pour donner de ses nouvelles.",
+      "Pour inviter Lucie en vacances.",
+      "Pour remercier son amie."
     ],
-    "correct_index": 3
+    "correct_index": 1
   },
   {
     "id": "ce2-q9",
@@ -110,362 +110,362 @@ export const CE_SERIE_2_QUESTIONS = [
   },
   {
     "id": "ce2-q10",
-    "text": "Qu'est-ce que cet article explique ?",
-    "document": "Quand vous cuisinez, prévoyez de grandes quantités et préparez ainsi plusieurs repas en une fois, c'est plus économique.\nPour ne pas manger le même plat deux fois de suite, congelez-en une partie pour un autre jour.",
+    "text": "Quel est le but du concours Europan ?",
+    "document": "La commune de Saint-Brieuc participe au concours Europan sur le thème « De la gare à la mer ».\nDe jeunes architectes ont imaginé la ville de demain, avec de nouveaux espaces publics, un meilleur partage de l'espace entre piétons, vélos et véhicules.\nLes gagnants présenteront leur projet aux habitants qui choisiront le plus intéressant.",
     "options": [
-      "Comment acheter des produits congelés.",
-      "Comment cuisiner des recettes simples.",
-      "Comment faire à manger à bon marché.",
-      "Comment réaliser des plats originaux."
+      "Dessiner des bâtiments publics originaux.",
+      "Donner le goût du voyage aux habitants.",
+      "Inventer une ville facile à vivre pour tous.",
+      "Prévoir de nouveaux moyens de transport."
     ],
     "correct_index": 2
   },
   {
     "id": "ce2-q11",
-    "text": "Qu'est-ce que les élèves de première veulent faire ?",
-    "document": "Au mois de mai, les élèves des classes de première du lycée Louise Michel partent une semaine en Angleterre.\nPour payer une partie de leur voyage, ils organisent samedi prochain un concours gastronomique dans le gymnase. Venez voter pour le meilleur plat !\nEntrée : 5 euros par personne.",
+    "text": "Qu'est-ce que cette annonce propose ?",
+    "document": "Vous souhaitez vivre une expérience qui sort de l'ordinaire ?\nRéservez une nuit dans l'une de nos maisons dans les arbres !\nIntérieur confortable, sensation d'aventure, réveil aux bruits de la nature, tout est prévu pour un séjour inoubliable !",
     "options": [
-      "Gagner de l'argent pour leur séjour.",
-      "Participer à une compétition sportive.",
-      "Suivre un atelier de cuisine internationale.",
-      "Visiter un établissement scolaire étranger."
+      "De dormir au milieu de la nature.",
+      "De faire un parcours dans les arbres.",
+      "De participer à une aventure sportive.",
+      "De passer une nuit sous la tente."
     ],
     "correct_index": 0
   },
   {
     "id": "ce2-q12",
-    "text": "Que conseillent ces chercheurs pour se protéger du soleil ?",
-    "document": "On savait déjà que le chocolat était bon pour la tension. Les scientifiques affirment maintenant qu'« une consommation de chocolat pourrait être une stratégie efficace de protection contre les rayons du soleil ». Pour cela, il n'est pas nécessaire de recouvrir son corps de cacao : d'après les chercheurs, il suffirait de consommer trois carrés par jour pour bénéficier des bienfaits du chocolat. Cela n'empêche pas de se protéger avec de la crème solaire et d'avoir une bonne alimentation.",
+    "text": "Qu'est-ce que cette annonce propose ?",
+    "document": "CuisineAZ.com vous propose de gagner des appareils de cuisine qui facilitent la vie !\nN'hésitez pas, allez sur notre site, c'est gratuit !\nBonne chance !",
     "options": [
-      "D'utiliser des crèmes solaires à base de chocolat.",
-      "De diminuer sa consommation de chocolat.",
-      "De manger quotidiennement du chocolat.",
-      "De suivre un traitement de pilules au chocolat."
+      "De participer à un jeu.",
+      "De préparer un repas.",
+      "De recevoir de l'argent.",
+      "De remplir un formulaire."
     ],
-    "correct_index": 2
+    "correct_index": 0
   },
   {
     "id": "ce2-q13",
-    "text": "Que demande Jacques Legendre au directeur ?",
-    "document": "Message :\nMonsieur le Directeur,\nConformément au devis (en pièce jointe) qui a reçu votre accord, notre équipe interviendra le 20 juin prochain pour effectuer les opérations nécessaires dans l'aile droite du bâtiment principal de votre société.\nLe chantier nécessite l'utilisation de produits à risque et d'un appareillage bruyant. Pour la sécurité et le confort de votre personnel, il serait préférable que les services du bâtiment concerné soient suspendus la journée du 20.\nMerci par avance de me faire part de votre avis sur ce point.\nCordialement,\nJacques Legendre\nChef du service d'entretien",
+    "text": "Dans ce message électronique, que demande-t-on aux employés ?",
+    "document": "Chers collègues,\n\nVeuillez rendre au plus tard vendredi midi votre feuille de demande de congés.\nNous vous rappelons qu'il est essentiel pour le bon fonctionnement de notre société pendant la période estivale et pour satisfaire toutes vos demandes que ces feuilles soient dûment complétées et remises le plus tôt possible à votre responsable.\nNous vous remercions de votre collaboration et nous vous souhaitons une bonne semaine.\n\nLa direction des ressources humaines.",
     "options": [
-      "D'envoyer très rapidement le devis.",
-      "D'interdire l'emploi de produits toxiques.",
-      "De libérer les lieux pendant les travaux.",
-      "De préciser la nature de l'intervention."
-    ],
-    "correct_index": 2
-  },
-  {
-    "id": "ce2-q14",
-    "text": "L'auteur de cet article tire de son enquête un bilan négatif parce que :",
-    "document": "La loi interdit de mettre à disposition des mineurs des appareils de bronzage. Nous avons envoyé trois jeunes filles, âgées de quinze ans, dans vingt-cinq solariums (centres de bronzage). Elles disaient qu'elles souhaitaient faire des séances de bronzage. Le bilan de leurs visites est affligeant : un seul centre a refusé en expliquant que les bancs solaires sont interdits aux mineurs. Vingt-deux n'ont même pas demandé l'âge de ces jeunes filles et étaient prêts à les accepter. Deux se sont renseignés sur leur âge, ajoutant que si leurs mères étaient d'accord, il n'y avait pas de problème. Or l'interdiction est totale, même en cas d'accord parental.",
-    "options": [
-      "Certains solariums font une discrimination anti-jeunes.",
-      "La majorité des solariums ne respecte pas du tout la loi.",
-      "La plupart des jeunes filles ignorent l'interdiction légale.",
-      "La plupart des parents ignorent les dangers des solariums."
+      "De participer à la vie de l'entreprise.",
+      "De poser leurs jours de vacances.",
+      "De remplir un formulaire en ligne.",
+      "De respecter les règles de sécurité."
     ],
     "correct_index": 1
   },
   {
-    "id": "ce2-q15",
-    "text": "Qu'est-ce qui est proposé aux employés ?",
-    "document": "Chers collègues,\nNous vous invitons à une rencontre sur le thème « Organisation et conduite de conférences internationales » les 3 et 4 mai prochains. De nombreux spécialistes interviendront lors d'ateliers en petits groupes. Ce stage n'est pas obligatoire mais il est fortement recommandé aux collègues du service des relations internationales.\nVous obtiendrez le programme sur simple demande auprès de Madame Dupré.\nCordialement,\nLa direction.",
+    "id": "ce2-q14",
+    "text": "Quel est le but de ce message ?",
+    "document": "Message aux locataires :\n\nJérôme, notre gardien, part bientôt à la retraite. Nous avons besoin d'aide pour préparer sa soirée de départ samedi à 20 h (décoration, cuisine...).\nSi vous voulez participer, appelez-nous au 07 34 34 21 09.\n\nLes voisins du premier étage.",
     "options": [
-      "D'assister à une réunion.",
-      "De participer à un voyage.",
-      "De suivre une formation.",
-      "De travailler à l'étranger."
+      "Demander de l'aide.",
+      "Informer le gardien.",
+      "Inviter à une soirée.",
+      "Remercier les locataires."
     ],
-    "correct_index": 2
+    "correct_index": 0
+  },
+  {
+    "id": "ce2-q15",
+    "text": "Quel service propose cette société ?",
+    "document": "Vous avez besoin d'aller à l'aéroport de Marseille ? Le parking coûte trop cher ? Avec notre société, payez seulement le nombre de kilomètres nécessaires.\nAppelez-nous tous les jours, 24 h sur 24.",
+    "options": [
+      "Acheter un billet d'avion.",
+      "Organiser des vacances.",
+      "Réserver un parking.",
+      "Transporter des personnes."
+    ],
+    "correct_index": 3
   },
   {
     "id": "ce2-q16",
-    "text": "Que propose Nature+ ?",
-    "document": "NATURE +\nVous êtes-vous déjà promené en forêt après le coucher du soleil ?\nC'est un moyen unique de redécouvrir la forêt autrement, d'écouter les oiseaux et le bruit des animaux, de reconnaître les arbres et les plantes par le toucher. Vous serez accompagné d'un guide spécialiste de la région. Nature+ vous propose une promenade à pied ou à cheval.\nIl faut prévoir un vêtement chaud et une lampe de poche. Vous pouvez réserver en ligne dès à présent.",
+    "text": "Quel est le point fort de cet hôtel ?",
+    "document": "Notre hôtel vous offre 5 chambres de charme.\nSitué à 5 minutes seulement du centre-ville, il vous permettra d'explorer les principaux sites touristiques à pied ou à vélo. Chaque chambre est équipée de la TV par câble et de l'air conditionné.",
     "options": [
-      "De dormir en milieu naturel.",
-      "De faire une visite originale.",
-      "De participer à un stage aventure.",
-      "De passer la nuit dans un zoo."
+      "Il dispose de chambres spacieuses.",
+      "Il est proche des lieux à visiter.",
+      "Il propose la location de bicyclettes.",
+      "Il se trouve en plein centre-ville."
     ],
     "correct_index": 1
   },
   {
     "id": "ce2-q17",
-    "text": "Qu'est-ce qui incite les parents à inscrire leurs enfants à des activités sportives ?",
-    "document": "Le sport arrive largement en tête des nombreuses activités extrascolaires proposées aux 12-16 ans. Les parents se font une obligation sociale d'inscrire leurs enfants à ces activités et de montrer aux autres qu'ils sont de « bons parents » qui veillent à l'épanouissement global de leurs enfants. Ils leur permettent ainsi de se divertir, de se dépenser, et de s'initier à un sport individuel ou collectif. C'est également l'occasion pour les enfants de découvrir et d'accepter leurs propres limites.",
+    "text": "Que permet cette application ?",
+    "document": "Mal de tête, de ventre ou de dos, allergies... Combien de fois ces petits désagréments du quotidien vous ont-ils conduit à consulter votre médecin ? Un neurochirurgien parisien a imaginé une application capable de fournir un pré-diagnostic et de conseiller la personne sur la marche à suivre à partir d'une série de questions. « Bien sûr, il ne s'agit pas de remplacer les médecins généralistes ou les spécialistes », rassure le créateur. L'idée est simplement de faire un tri entre les petits maux du quotidien, qui peuvent être traités par les gens eux-mêmes, et les maladies plus graves qui nécessitent une visite médicale.\n\n(D'après Sciences Humaines)",
     "options": [
-      "La pression de la société.",
-      "La réputation des clubs.",
-      "Les bienfaits pour la santé.",
-      "Les envies des adolescents."
+      "D'acheter des médicaments sans ordonnance.",
+      "D'avoir le choix entre différents spécialistes.",
+      "De prendre rapidement rendez-vous.",
+      "De traiter seul des affections bénignes."
     ],
-    "correct_index": 0
+    "correct_index": 3
   },
   {
     "id": "ce2-q18",
-    "text": "Quelle est la vocation du projet « DisMoiGoût » ?",
-    "document": "« Beaucoup d'aliments pour enfants sont testés par des adultes », explique le délégué régional du projet « DisMoiGoût ». Leur avis intéresse pourtant ceux qui cherchent à développer des gammes de produits dédiés aux petits. L'école agroalimentaire nantaise a ainsi entrepris de sonder les goûts des bambins et leur perception des aliments. Objectif : cerner plus subtilement leur profil alimentaire. Les résultats de cette étude devraient permettre, à terme, d'élaborer des produits bons pour leur santé, c'est-à-dire conformes aux recommandations du Programme national de nutrition, mais aussi bons pour leur goût.",
+    "text": "Sur quel aspect du chantier de Guédelon Hajera Mohammad a-t-elle mis l'accent ?",
+    "document": "Depuis 1997, des passionnés construisent un château fort en utilisant exclusivement les techniques du Moyen Âge. Devenu célèbre, le chantier de Guédelon accueille 300 000 visiteurs annuels. Qui sont les bâtisseurs de ce monument sorti du passé ?\nHajera Mohammad, qui les a rencontrés pour France Inter, interroge ces artisans. Dans son reportage, la star n'est pas le château mais ceux qui le construisent, et qui racontent leur envie d'exercer un métier manuel. Beaucoup de bénévoles parisiens se joignent pour quelques jours à cette entreprise où tout prend plus de temps que dans la vie moderne.",
     "options": [
-      "Corriger les mauvaises habitudes alimentaires des enfants.",
-      "Faire respecter la législation sur l'alimentation des enfants.",
-      "Mieux comprendre les préférences alimentaires des enfants.",
-      "Permettre aux enfants de découvrir de nouveaux aliments."
+      "Le rôle joué par les historiens.",
+      "Le rythme de son avancement.",
+      "Le succès auprès du public.",
+      "Les personnes qui y travaillent."
     ],
-    "correct_index": 2
+    "correct_index": 3
   },
   {
     "id": "ce2-q19",
-    "text": "Quel était le but de la SNCF en lançant cette campagne publicitaire ?",
-    "document": "Le projet de tunnel sous l'Atlantique \"Transatlantic\" faisait croire à un train fantôme dans un faux tunnel, mais une vraie campagne de communication. Tout le monde en a parlé : des affiches partout en France présentaient ce projet de tunnel qui mettrait New York à 8 heures de train de Paris. La plaisanterie a bien fonctionné. Mais qui se cachait donc derrière ce projet ?\nAujourd'hui, le publicitaire et son client, la SNCF, avouent tout en révélant qu'« on ne peut pas aller partout en train ». C'est pourquoi \"voyages SNCF\" vend aussi \"de l'avion et des séjours\", à New York notamment. En attendant, les deux plaisantins en ont fait rêver plus d'un.",
+    "text": "Pourquoi ces touristes sont-ils arrivés à Rodez ?",
+    "document": "Par une erreur d'inattention en réservant leurs billets via Internet, trois touristes étrangers ont découvert la campagne verdoyante de Rodez, en France, au lieu des plages ensoleillées de Rhodes, en Grèce. Ils ont en effet confondu les deux destinations.\nIls ont donc pris l'avion pour se rendre sur l'île grecque et c'est avec surprise qu'ils ont atterri dans l'Aveyron.\n« C'est joli aussi, mais il n'y a pas la mer ! »\nSelon l'aéroport, une dizaine de touristes vivent ce type d'aventure chaque année.",
     "options": [
-      "Annoncer le lancement d'une nouvelle ligne ferroviaire.",
-      "Faire patienter les usagers de la SNCF pendant leur trajet.",
-      "Promouvoir d'autres offres commerciales de la SNCF.",
-      "Rappeler que le train permet de rallier toutes les villes."
+      "La compagnie aérienne a annulé le vol en Grèce.",
+      "Les billets comportaient une faute d'orthographe.",
+      "Les clients ont fait un mauvais choix lors de l'achat.",
+      "Le pilote s'est trompé de destination."
     ],
     "correct_index": 2
   },
   {
     "id": "ce2-q20",
-    "text": "Que révèle cet article sur les Frites ?",
-    "document": "Des études de marché récentes montrent que les frites signent leur grand retour. Leur côte de popularité ne se dément pas, mais elles doivent être préparées dans les règles de l'art : pour des frites dorées, moelleuses dedans, croustillantes dehors, il faut les cuire deux fois, puis les frire en deux temps. Si la Belgique et la France s'en disputent la paternité, on n'en a toujours pas trouvé l'origine. Avec le bond spectaculaire du burger dont elles sont l'accompagnement idéal, les frites sont fortement consommées au restaurant.",
+    "text": "Qu'est-il arrivé à Youenn ?",
+    "document": "Plus de peur que de mal pour ce petit garçon, près de Lorient, qui, dimanche soir, mangeait une part de fromage.\n« Papa, le fromage, il est dur !!!… »\nDimanche, Youenn, 4 ans, mange une portion individuelle de fromage dans la maison familiale. Ses parents, occupés dans la pièce d'à côté, l'entendent tousser.\n« Comme s'il voulait vomir », raconte Yann, son père.\nEn fait, l'enfant est en train de recracher… un bout de plastique qui aurait pu l'étouffer.\n\n(Source : Ouest France)",
     "options": [
-      "L'origine historique de la recette.",
-      "Le secret d'une bonne préparation.",
-      "Les adresses où les consommer.",
-      "Les raisons de leur popularité."
+      "Il a avalé un mauvais morceau de fromage.",
+      "Il a trouvé quelque chose dans son fromage.",
+      "Il est tombé malade en mangeant du fromage.",
+      "Il s'est fait mal aux dents avec le fromage."
     ],
     "correct_index": 1
   },
   {
     "id": "ce2-q21",
-    "text": "Quel est l'objectif de cette série télévisée ?",
-    "document": "Parents mode d'emploi\nSérie télévisée - Du lundi au vendredi à 20h40\nNous découvrons le quotidien de Gaby et Isa, les personnages principaux, quadragénaires d'aujourd'hui, qui cherchent un mode d'emploi pour être de bons parents ! Ils essaient de contrôler la situation et seraient même prêts à nous donner des conseils mais comme tous les parents, ils font de grosses erreurs... ce qui nous amuse et nous fait rire, pour notre plus grand plaisir !\nD'après www.elephant-groupe.com",
+    "text": "Que veulent les néo-ruraux ?",
+    "document": "LA NÉO-RURALITÉ EST DEVENUE UN PHÉNOMÈNE DE SOCIÉTÉ.\n\nCette dénomination date des années 70 c'est « le retour à la terre ». Alors que la désertification des campagnes se poursuit, un mouvement de population inverse s'opère. Il concerne des personnes jeunes, sans enfant, portant les valeurs contestataires de mai 68. Issues de toutes les classes sociales, elles ne recherchent pas spécialement le confort. Elles veulent avant tout vivre une expérience, ce qui les différencie de la population locale et ne facilite pas leur intégration.",
     "options": [
-      "Informer sur de nouvelles méthodes éducatives.",
-      "Montrer la vie de tous les jours d'un jeune couple.",
-      "Présenter les relations familiales avec humour.",
-      "Proposer de solutions à des situations de crise."
+      "Accéder à la propriété privée.",
+      "Avoir un mode de vie économique.",
+      "Participer à la vie associative.",
+      "Tenter une nouvelle aventure."
     ],
-    "correct_index": 2
+    "correct_index": 3
   },
   {
     "id": "ce2-q22",
-    "text": "Quel est le constat de Greta Taubert après cette expérience ?",
-    "document": "Pendant un an, la journaliste allemande Greta Taubert a décidé de quitter la société de consommation sans quitter son appartement berlinois. Pendant cette expérience, elle a bu, mangé, s'est habillée sans payer : elle a échangé jupes et pantalons avec ses voisines, planté des légumes dans un jardin collectif. Pour ses vacances, elle est allée chez des amis en faisant de l'auto-stop. « Aujourd'hui, je suis contente de ne plus vivre aussi radicalement, c'était difficile mais je cherche à intégrer dans mon quotidien ce que j'ai appris », explique-t-elle.",
+    "text": "Pourquoi les moustiques sont-ils plus gros que d'habitude ?",
+    "document": "Le « moustique urbain », c'est son nom, qui hibernait depuis octobre, s'est réveillé plus tôt. Et une fois d'attaque, les mâles sont immédiatement allés féconder les femelles, qui pondent dans les eaux stagnantes usées qui leur servent de nurseries et que, plus il fait chaud, plus il y a de quoi profiter. Ce qui donne des moustiques de taille XXL……",
     "options": [
-      "C'est possible à la campagne.",
-      "C'est possible avec du temps.",
-      "C'est possible mais pénible.",
-      "C'est possible pour tous."
+      "Parce qu'il y a eu des pluies importantes.",
+      "Parce que les femelles ont moins pondu.",
+      "Parce que les larves ont beaucoup mangé.",
+      "Parce qu'ils ont hiberné plus longtemps."
     ],
     "correct_index": 2
   },
   {
     "id": "ce2-q23",
-    "text": "D'après cet article, pourquoi certains salariés travaillent-ils pendant la pause déjeuner ?",
-    "document": "Un salarié qui avale un sandwich devant l'écran en guise de pause déjeuner offre à son employeur 128 heures de travail non rémunéré, soit seize jours pleins, ont calculé des chercheurs britanniques.\nInterrogés sur leurs motivations, ces salariés expliquent se sentir trop coupables de s'arrêter de travailler. En ces temps de compétition exacerbée entre les salariés, ce serait interprété comme un manque d'efficacité. Un médecin rappelle pourtant que « faire des pauses régulières, se lever et marcher aide à s'aérer l'esprit » pendant sa journée de travail. « Prendre une pause déjeuner prépare à une après-midi productive », poursuit-il.\nD'après lexpress.fr",
+    "text": "Que suggère l'auteur pour attirer le jeune public au musée ?",
+    "document": "L'enfant fréquente le musée par obligation, avec ses parents ou son instituteur. L'adulte le vit par plaisir. Entre les deux, rien.\nChez l'ado, la perspective de franchir ses portes, même gratuitement, provoque la nausée. Il préfère le spectacle d'une toile de cinéma ou le plongeon dans la toile du cyberespace. Les jeunes deviennent aujourd'hui pour les musées une cible prioritaire. Mais les inciter à venir n'est pas facile. La culture Internet a bouleversé leur relation au savoir. Les musées ne peuvent plus s'accrocher aux réseaux traditionnels de la transmission des connaissances. Le temps est venu de réfléchir à de nouvelles approches adaptées à ce public.",
     "options": [
-      "Pour améliorer leur situation financière.",
-      "Pour donner une bonne image d'eux.",
-      "Pour exécuter les ordres de la direction.",
-      "Pour quitter leur entreprise plus tôt."
-    ],
-    "correct_index": 1
-  },
-  {
-    "id": "ce2-q24",
-    "text": "Pourquoi le festival Étonnants Voyageurs a-t-il cessé de mettre un pays à l'honneur ?",
-    "document": "Le festival Étonnants Voyageurs de Saint-Malo ouvrira ses portes vendredi 27 mai. Comme chaque année, ce rendez-vous soutenu par de nombreux sponsors réunit des écrivains du voyage. En revanche, la thématique qui, jusqu'à présent, était de rigueur, a été abandonnée cette année. Pas de pays à l'honneur, mais le monde, car si l'identité propre à tout groupe humain n'est pas contestée, les frontières posent problème. Quelle légitimité y a-t-il en effet à mettre en valeur un pays, alors que l'une des revendications de ces écrivains qui ont fondé le collectif « Pour une littérature voyageuse » est d'être citoyen du monde ? C'est donc le rapport à la route qui est questionné cette année, sans souci de localisation précise.",
-    "options": [
-      "Parce que la majorité des pays invités en a fait la demande.",
-      "Parce que la manifestation s'est centrée sur la région de Saint-Malo.",
-      "Parce que les partenaires ont réduit leurs subventions.",
-      "Parce que l'événement s'inscrit dans un principe d'universalité."
-    ],
-    "correct_index": 3
-  },
-  {
-    "id": "ce2-q25",
-    "text": "À quoi serait due la baisse du nombre d'insectes ?",
-    "document": "La population d'insectes volants, essentiels aux écosystèmes, a diminué de plus de 75 % en près de trente ans en Allemagne sans que les scientifiques ne parviennent à en déterminer la cause avec certitude. Les chercheurs, qui ont mené leur étude dans des zones protégées en Allemagne depuis 1989, suspectent les pesticides agricoles d'être responsables de ce phénomène préoccupant. Selon leurs conclusions publiées dans la revue Plos One, ce fort déclin a été observé quels que soient les changements météorologiques, le type d'exploitation des sols ou les caractéristiques de l'habitat.",
-    "options": [
-      "L'urbanisation galopante des campagnes.",
-      "La faible étendue des réserves écologiques.",
-      "Le dérèglement climatique de la planète.",
-      "Les produits utilisés dans les cultures."
-    ],
-    "correct_index": 3
-  },
-  {
-    "id": "ce2-q26",
-    "text": "Quelle idée est remise en question par cet auteur ?",
-    "document": "Le lieu de travail doit-il être un espace où il faut en permanence être souriant et heureux ? L'idée qu'il est essentiel de constamment se présenter sous son meilleur jour est depuis longtemps ancrée dans les mentalités. Pour cette raison, les employeurs cherchent souvent comment faire pour stimuler le moral de leurs employés. Il vient pourtant d'être prouvé que cela était contre-productif : s'autoriser à ne pas toujours être aimable peut mener les employés à faire moins d'erreurs et à améliorer leurs capacités de communication.",
-    "options": [
-      "L'esprit d'équipe est la clé de la réussite professionnelle.",
-      "La bonne humeur garantit de meilleures performances.",
-      "Le cadre de l'entreprise influe sur le moral des salariés.",
-      "Les primes contribuent à la motivation du personnel."
-    ],
-    "correct_index": 1
-  },
-  {
-    "id": "ce2-q27",
-    "text": "Pourquoi une publicité pour le yaourt a-t-elle été interdite ?",
-    "document": "Les publicités vantant les vertus supposées des produits alimentaires sur la santé seront soumises à des règles strictes. Les allégations liées à la santé se multiplient et sont de nature à tromper le public car des aliments sont présentés comme des antidotes. Ainsi, une marque de yaourts suggère les effets antibactériens de son produit en montrant un enfant qui remet à la bouche son gâteau tombé dans le sable. Ce spot a été interdit d'antenne. Il serait criminel de laisser croire que l'aliment immunise l'enfant alors qu'il vient d'un endroit qui pullule de bactéries.",
-    "options": [
-      "L'image proposée par la publicité nuisait au fabricant.",
-      "Le produit vendu par la publicité était nocif pour la santé.",
-      "Le message véhiculé par la publicité était inacceptable.",
-      "L'usage du produit promu par la publicité était illicite."
-    ],
-    "correct_index": 2
-  },
-  {
-    "id": "ce2-q28",
-    "text": "Qu'apprend-on sur les étudiants qui pratiquent l'e-learning ?",
-    "document": "Serge Ravet est catégorique : « Demain, on étudiera dans un autre monde, un monde virtuel », affirme le directeur de l'Institut européen du e-learning, convaincu que les nouvelles technologies vont « révolutionner la manière d'apprendre et d'enseigner ». Avec l'e-learning (ou formation en ligne), l'étudiant devient effectivement acteur de sa formation. Grâce aux outils de communication – messagerie instantanée, tchat, visioconférence – et de collaboration – wikis, forums –, il peut entretenir une relation nouvelle avec ses professeurs. « Curieusement, la distance physique peut être un avantage car la technologie facilite les interactions, signale Serge Ravet. Il est souvent moins intimidant d'interpeller un prof derrière son écran qu'en amphithéâtre ! »",
-    "options": [
-      "Ils améliorent leurs résultats dans toutes les matières.",
-      "Ils regrettent le manque de possibilités d'échanges.",
-      "Ils s'impliquent de façon responsable dans les cours.",
-      "Ils sont de plus en plus nombreux à choisir ce système."
-    ],
-    "correct_index": 2
-  },
-  {
-    "id": "ce2-q29",
-    "text": "Comment le styliste interprète-t-il le mot « non » ?",
-    "document": "J'ai beau être un styliste très reconnu, je ne dirai jamais que j'ai créé la robe parfaite ! Je n'aime pas la perfection, ni les gens parfaits. Je hais que l'on me dise : « Oui, tout va très bien ! », alors qu'il y a des problèmes. Quand je suis arrivé à Paris, le mot que j'ai le plus entendu était « non ». J'aime vivre avec ce « non » car j'ai peur de la perfection. Elle est synonyme de fin puisqu'c'est le doute et l'insatisfaction qui font revenir à l'atelier et tout recommencer, tout améliorer. Le « non » ne cache pas la réalité, et cela stimule.\nD'après Madame Figaro",
-    "options": [
-      "Comme un défaut d'honnêteté.",
-      "Comme un manque de confiance.",
-      "Comme une appréciation déguisée.",
-      "Comme une incitation à l'action."
-    ],
-    "correct_index": 3
-  },
-  {
-    "id": "ce2-q30",
-    "text": "Quel est l'objet de cette lettre ?",
-    "document": "Chère Madame,\nJe vous remercie de votre commande mais votre règlement ne couvre pas totalement le montant de votre achat. Plutôt que de vous faire supporter des frais supplémentaires, je vous expédie votre colis dès aujourd'hui et je vous demande de me faire parvenir un chèque de 20 euros, à réception.\nBien sincèrement.",
-    "options": [
-      "Demander à une cliente de payer l'intégralité de sa commande.",
-      "Prévenir une cliente que sa commande sera livrée en retard.",
-      "Confirmer à une cliente que sa commande a bien été expédiée.",
-      "Prévenir une cliente qu'elle devra payer 20 euros de frais d'envoi."
+      "D'analyser les moyens de séduire les jeunes.",
+      "De moderniser le contenu des expositions.",
+      "De s'inspirer des approches pédagogiques scolaires.",
+      "De systématiser l'accès gratuit pour les adolescents."
     ],
     "correct_index": 0
   },
   {
-    "id": "ce2-q31",
-    "text": "Selon cet article, sur quoi la déforestation a-t-elle un impact ?",
-    "document": "Quarante terrains de football. C'est la superficie que les forêts perdent chaque minute à travers le monde. La destruction de la forêt tropicale provoque chaque année plus de rejet dans l'atmosphère que l'ensemble du secteur des transports. L'imaginaire collectif rendrait volontiers le commerce du bois principal responsable de la déforestation, alors qu'il n'en est rien. L'acteur majeur de ce phénomène est l'agriculture, responsable à 80 % des déboisements dans les zones tropicales. Le marché illégal du bois n'a aussi sa part de responsabilité. Il est un facteur déclenchant, et s'alimente des autres activités. Quelque 1,6 milliard d'habitants dépendent directement des forêts, et contribuent pourtant à sa raréfaction, voire à sa disparition.",
+    "id": "ce2-q24",
+    "text": "Que constate l'auteur de l'article à propos des télétravailleurs ?",
+    "document": "Le télétravail peut être bénéfique dans la mesure où le télétravailleur développe des compétences de planification et d'autogestion. Toutefois, pour qu'il soit vraiment profitable, il faut que ses modalités soient clairement définies par l'entreprise. Sinon, un climat de méfiance entre collègues, voire de rejet, risque de s'installer et d'inciter les télétravailleurs à s'investir plus intensément que nécessaire. Par ailleurs, le télétravail rend la frontière entre domaine familial et univers professionnel plus floue, il est difficile de déconnecter de l'un ou de l'autre. Sur ce point, les chercheurs observent une différence entre les télétravailleurs qui ont beaucoup de responsabilités familiales, et ceux qui en ont moins : les premiers connaissent plus de conflits en télétravail que les seconds.\n\n(D'après scienceshumaines.com)",
     "options": [
-      "Sur l'industrie des bois rares.",
-      "Sur la démographie dans ces zones.",
-      "Sur la pollution atmosphérique.",
-      "Sur la progression des cultures tropicales."
+      "Ils doivent être attentifs aux risques de l'isolement.",
+      "Ils intensifient les échanges entre collaborateurs.",
+      "Ils jonglent entre vie privée et vie professionnelle.",
+      "Ils sont plus productifs que les collègues au bureau."
+    ],
+    "correct_index": 2
+  },
+  {
+    "id": "ce2-q25",
+    "text": "Quel est l'intérêt de ce label ?",
+    "document": "« Suggéré par la France, le Label du patrimoine européen met l'accent sur l'histoire des pays et sur la contribution des lieux à l'unité de l'Europe.\nIl est décerné par l'Union européenne à des sites choisis pour leur valeur symbolique et leur rôle historique. Ainsi, le quartier européen de Strasbourg a-t-il reçu ce label.\nCette initiative a pour objectif d'aider les citoyens européens à mieux comprendre les idéaux de l'Europe, à mieux connaître leur patrimoine culturel commun, à mieux cerner les valeurs démocratiques qui sous-tendent le processus d'intégration européenne.\nElle a également vocation à sensibiliser les citoyens, notamment les jeunes, aux droits de l'homme et à renforcer le dialogue interculturel par l'éducation artistique et civilisationnelle. »",
+    "options": [
+      "Développer une identité commune.",
+      "Récompenser les plus beaux sites.",
+      "Sauvegarder le patrimoine français.",
+      "Valoriser la diversité des langues."
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "ce2-q26",
+    "text": "Quel phénomène associé à la crise économique est décrit dans ce texte ?",
+    "document": "Les salariés européens seraient 74 % à songer à se reconvertir, et seuls 8 % se déclarent satisfaits de leur carrière. La crise économique actuelle, loin de décourager les aspirants au changement, semble même précipiter les réorientations professionnelles volontaires. Ce mouvement est à la fois individuel et social. Certes, l'individu, majeur et responsable, demeure l'acteur principal de sa reconversion. Mais la société, à tant valoriser le changement personnel, transforme le changement professionnel en expérience sociale. L'idée qu'une autre vie est possible est admise dans tous les niveaux de la société.",
+    "options": [
+      "La lutte pour le maintien du niveau des salaires.",
+      "La volonté de déménager à l'âge adulte.",
+      "L'attachement aux valeurs de l'entreprise.",
+      "Le désir d'évolution durant la vie active."
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "ce2-q27",
+    "text": "De quoi est-il question dans cet article ?",
+    "document": "CACHE-CACHE GÉANT\n\nUn magasin de meubles, membre d'une chaîne bien connue, a dû faire intervenir la police dans ses rayons pour interrompre une partie de cache-cache lancée via les réseaux sociaux et intéressant plusieurs milliers de personnes.\nIronie de l'histoire, c'est pourtant la chaîne elle-même qui avait lancé la mode en proposant des jeux dans certains de ses magasins. 500 personnes y avaient alors participé.\nUn succès qui avait donné des idées et conduit à de nombreux autres événements du même genre un peu partout en Europe, sans l'autorisation de la firme.",
+    "options": [
+      "D'un rassemblement de clients mécontents.",
+      "D'une opération de vente promotionnelle.",
+      "De l'inauguration d'un nouvel établissement.",
+      "De l'organisation d'une animation clandestine."
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "ce2-q28",
+    "text": "Quelle tendance est dans l'air du temps ?",
+    "document": "Soyez vous-mêmes, ou sinon, devenez-le ! La rentrée de septembre voit s'afficher dans les couloirs du métro parisien et les vitrines des libraires les couvertures de livres de développement personnel et autres introductions à la méditation, destinés à faire passer la pilule du retour au bureau des corps vacanciers.\nLe nouveau film de Cédric Klapisch participe à sa manière à cette vague de bien-être sur fond de grisaille. Vous y verrez défiler votre vie monotone, heureusement suspendue à la promesse d'un grand bonheur croisé in extremis. La référence principale du film reste la psychanalyse. La sérénité est au bout du chemin, avec son secret : apprendre à s'aimer pour aimer quelqu'un d'autre.",
+    "options": [
+      "Commencer une thérapie.",
+      "Multiplier les passe-temps.",
+      "Rechercher l'âme sœur.",
+      "Travailler sur soi-même."
+    ],
+    "correct_index": 3
+  },
+  {
+    "id": "ce2-q29",
+    "text": "Qu'apprend-on sur le cerveau ?",
+    "document": "Selon une ancienne théorie sur la différence entre cerveau gauche et cerveau droit, les individus pourraient être classés selon leur dominance hémisphérique. Les « plus à gauche » seraient ainsi plus logiques et analytiques tandis que les « plus à droite » seraient créatifs et intuitifs.\nS'il existe bel et bien une forme de dominance hémisphérique, elle dépend non pas de la personne, mais du type d'activité en cours. Par exemple, chez 99 % des droitiers et plus de 70 % des gauchers, le langage fait appel le plus souvent à des neurones situés dans l'hémisphère gauche.\n\nD'après Sciences Humaines",
+    "options": [
+      "Il est stimulé en phase d'apprentissage du langage.",
+      "À chaque activité correspond une région précise.",
+      "Les neurones sont concentrés dans quelques zones.",
+      "Son développement est lié au caractère d'un individu."
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "ce2-q30",
+    "text": "Quel problème évoque le journaliste ?",
+    "document": "À l'ère de l'écran généralisé, les images ont pris une place déterminante dans notre culture visuelle. En quelques années, elles ont connu une double évolution : d'une part, leur multiplication industrielle ; d'autre part, leur cumul et leur circulation planétaire grâce à Internet.\nCette réalité pose des questions de plus en plus importantes en termes d'éducation à l'image et plus généralement aux médias.\nEn effet, malgré un nombre presque illimité d'informations disponibles, seules quelques-unes nous sont diffusées en boucle.\nIl est donc absolument nécessaire de développer des médias-relais et d'éclairer le public par une pédagogie visant à savoir choisir et interpréter les médias et leurs images.\n\nD'après scienceshumaines.com",
+    "options": [
+      "L'information est trop rarement contrôlée à sa source.",
+      "La population est insuffisamment formée aux médias.",
+      "Les fausses nouvelles sont facilement diffusées en ligne.",
+      "Les images influencent en permanence les consommateurs."
+    ],
+    "correct_index": 1
+  },
+  {
+    "id": "ce2-q31",
+    "text": "Que suggère l'auteur au sujet de la sieste ?",
+    "document": "Les chutes d'attention et le relâchement musculaire signalent un besoin des plus naturels : dormir. Interrompre sa journée pour ce moment réparateur, c'est compenser les nuits trop courtes et éviter que ce manque de sommeil ne grignote la santé physique et mentale.\nMais pourquoi ce remède ancestral est-il à ce point sous-estimé ? En fait, la sieste n'est pas tant incomprise que redoutée. En effet, travailler exige de répondre à des impératifs extérieurs parfois au détriment des besoins intérieurs ou physiologiques, et faire la sieste devient une transgression.\nRituel de l'été, le petit somme reste inacceptable au travail où le maître mot est la productivité et pourtant, en aidant à rétablir l'équilibre physique, ne pourrait-il pas y contribuer ?",
+    "options": [
+      "Elle devrait être réservée aux périodes de congés.",
+      "Elle est préconisée par la médecine.",
+      "Elle peine à se répandre en milieu professionnel.",
+      "Elle serait néfaste pour le rendement."
     ],
     "correct_index": 2
   },
   {
     "id": "ce2-q32",
-    "text": "Que critique cet article ?",
-    "document": "Les additifs et conservateurs, ces poudres de perlimpinpin, rendent appétissant un produit médiocre afin de mieux le vendre. C'est le cas des colorants si la préparation est terne, des exhausteurs de goût de type glutamate si elle est fade, des agents de texture si elle est sans consistance, ou des arômes si elle est insipide ou a carrément mauvais goût. On vous dit que les conservateurs ou antioxydants (sorbates, nitrites, sulfites...) servent à vous protéger de possibles intoxications bactériennes, mais ils servent surtout à prolonger les dates limites de consommation, afin de laisser plus de temps aux industriels et aux supermarchés pour commercialiser leur marchandise.",
+    "text": "Selon Marcel Gauchet, quel va être le rôle de l'enseignant auprès des élèves ?",
+    "document": "Le numérique bouleverse profondément l'enseignement mais, d'après le philosophe Marcel Gauchet, on aura plus que jamais besoin de professeurs et d'écoles. Excellent moyen de stimuler la curiosité, le numérique pousse à chercher, à creuser encore. Surtout, il enseigne une chose essentielle : personne ne sait et, nulle part, il n'existe de détenteur ultime du savoir. Ainsi, les élèves sont de plus en plus en contact avec des sources hétéroclites et cela constitue un changement majeur en termes pédagogiques. L'enseignant est alors celui qui va expliquer qu'il existe plusieurs versions d'une même chose et que savoir, c'est se confronter à l'incertitude et non réciter bêtement des connaissances.",
     "options": [
-      "Le dosage des produits chimiques dans les aliments.",
-      "Le manque de lisibilité des étiquettes.",
-      "Les arguments hypocrites avancés par les fabricants.",
-      "Les conséquences sanitaires des ajouts."
-    ],
-    "correct_index": 2
-  },
-  {
-    "id": "ce2-q33",
-    "text": "Qu'apprend-on sur le stress dans cet article ?",
-    "document": "Le stress est l'ennemi numéro 1 du bien-être. Quand il prend le dessus, on perd sa motivation et on manque continuellement d'énergie.\nLes médecins sont formels : le stress est souvent à l'origine de dysfonctionnements physiques. C'est aussi une cause directe du vieillissement prématuré. Une personne stressée se replie sur elle-même et renonce progressivement à profiter de certaines de ses capacités mentales. Voici comment canaliser ce stress pour le transformer en énergie positive : apprendre à bien respirer, ne plus gaspiller ses forces à réfléchir aux actions du passé, changer les mauvaises habitudes et finalement savoir se ménager au quotidien.",
-    "options": [
-      "C'est un handicap qui peut se transformer en atout.",
-      "Il décuple l'ensemble des aptitudes cérébrales.",
-      "Il est officiellement reconnu comme une maladie.",
-      "Ses effets touchent plus particulièrement les seniors."
+      "Développer leur esprit critique.",
+      "Encourager les débats entre eux.",
+      "Enrichir leur capacité mémorielle.",
+      "Évaluer régulièrement leurs acquis."
     ],
     "correct_index": 0
   },
   {
-    "id": "ce2-q34",
-    "text": "Quelle est l'idée principale de cet article ?",
-    "document": "La démocratie semble, dans son principe, une façon séduisante d'organiser le pouvoir dans une société. Le peuple se gouverne lui-même ou par ses représentants et chacun, étant à la fois gouverné et gouvernant, apprend à tenir compte de l'intérêt général aussi bien que de ses intérêts individuels. Un tel apprentissage n'a pas été facile : il a fallu beaucoup d'approximations et d'échecs avant de parvenir aux démocraties actuelles. Face aux difficultés, ces constructions complexes et fragiles se sont montrées incroyablement résilientes, peut-être parce que leur légitimité s'enracine au plus profond des « passions du cœur de l'homme ». « Structurellement inachevée », la démocratie surprend par sa capacité à se transformer tout en restant fidèle à son ambition première. En dépit des critiques et des attaques, elle a su évoluer au gré des siècles et affronte aujourd'hui de nouveaux défis. Polymorphe, elle diffère également selon les pays, chaque expérience nationale ou régionale étant le fruit d'une histoire qui dépend avant tout des peuples qui l'écrivent.",
+    "id": "ce2-q33",
+    "text": "Quelle est la position de l'auteur au sujet de cette étude ?",
+    "document": "Une étude récente alerte sur les risques que la révolution digitale fait peser sur les emplois : quatre postes sur dix risqueraient d'être robotisés d'ici vingt ans. Trois millions d'emplois pourraient être détruits. Qu'en est-il en réalité ? À n'en pas douter, la révolution numérique a déjà conduit à la suppression de nombreux emplois. Mais elle en a créé de nouveaux aussi. Le paysage de l'emploi sera certainement impacté par une nouvelle génération de machines. Cependant, la vérité est que personne ne peut anticiper l'avenir technologique à l'horizon de dix ou vingt ans et encore moins mesurer ses conséquences sur l'emploi.",
     "options": [
-      "L'idée de démocratie est aujourd'hui plus controversée qu'avant",
-      "La démocratie est affaiblie par la diversité de ses formes",
-      "La mise en place de la démocratie résulte d'un long processus",
-      "Les fondements théoriques de la démocratie sont utopiques"
+      "Il critique la méthodologie utilisée.",
+      "Il discute la pertinence des exemples.",
+      "Il nuance les prévisions alarmistes.",
+      "Il fait référence à une méthodologie spécifique."
     ],
     "correct_index": 2
+  },
+  {
+    "id": "ce2-q34",
+    "text": "Qu'explique ce journaliste sur les sorcières dans la littérature ?",
+    "document": "Jadis pourchassées pour hérésie ou cantonnées aux seconds rôles dans les contes de fées, les sorcières, ces figures de pouvoir et de liberté, reprennent du service, notamment dans les fictions, essais et ouvrages historiques. Après le best-seller de Mona Chollet, « Sorcières, la puissance invaincue des femmes », écoulé à plus de 136 000 exemplaires depuis sa sortie, en 2018, les éditeurs ont su s'emparer du filon. Si ce succès est indéniablement lié au féminisme, le déclencheur vient d'abord d'un petit sorcier, Harry Potter. Il a marqué le retour en grâce de la magie, estime Mickael Palvin, directeur marketing d'Albin Michel. Pendant des années, on a cantonné la sorcellerie au rayon ésotérisme. Mais, depuis quelques mois, on assiste à sa consécration dans la littérature que les éditeurs mettent en avant à la rentrée littéraire.",
+    "options": [
+      "Elles bénéficient d'un effet de mode.",
+      "Elles inquiètent les jeunes enfants.",
+      "Elles relèvent d'un genre spécifique.",
+      "Elles symbolisent la peur de l'inconnu."
+    ],
+    "correct_index": 0
   },
   {
     "id": "ce2-q35",
-    "text": "Que constate ce journaliste à propos des articles proposés par les fabricants ?",
-    "document": "« Un produit qui ne s'userait pas serait une tragédie pour les affaires », lisait-on dans une ancienne revue américaine. Des années plus tard, le concept d'obsolescence programmée n'a pas pris une ride ! Il s'agit pour les fabricants de réduire volontairement la durée de vie ou d'emploi d'un produit afin d'en augmenter le taux de remplacement. Ici se cache le cœur de la course à la consommation. Le bilan écologique est également sans appel : les matières que contiennent nos appareils finissent en grande partie en déchets incinérés ou enfouis. L'exemple du téléphone portable en dit long dans un rapport, une sénatrice souligne que « la conception des téléphones est délibérément défavorable au réemploi et au recyclage ».",
+    "text": "Pourquoi Joseph Many a-t-il tardé à revenir sur scène ?",
+    "document": "Ceux qui l'ont vu cet été aux Francofolies n'en sont pas revenus. Trente ans après ses débuts, le chanteur Joseph Many a subjugué l'assistance. Il lui a fallu du temps pour se convaincre que monter sur scène pour y pousser la chansonnette était encore de son âge. Les ritournelles des années 1970 l'avaient propulsé à son époque sur le devant de la scène, avec l'image d'un artiste terriblement proche de la jeunesse d'alors. Puis sa brillante carrière d'écrivain l'avait convaincu de se consacrer à l'écriture, jusqu'à ce que l'inspiration musicale revienne. Preuve en est son nouvel album. Une ode à la vie, à l'amour, aux femmes. Les atmosphères sont délicieuses. Au fil des ballades, on redevient, pour quelques minutes, adolescent.",
     "options": [
-      "Ils se détériorent après un certain temps.",
-      "Ils sont dangereux pour la santé.",
-      "Ils sont nuisibles pour l'environnement.",
-      "Ils sont vendus à des prix élevés."
+      "Il se sentait trop vieux pour les tournées.",
+      "Il voulait fuir son image d'idole des jeunes.",
+      "Le public préférait l'écrivain au chanteur.",
+      "Ses chansons étaient passées de mode."
     ],
-    "correct_index": 2
+    "correct_index": 0
   },
   {
     "id": "ce2-q36",
-    "text": "Que souligne cette exposition sur Paul Cézanne ?",
-    "document": "On connaît Cézanne surtout pour ses paysages, mais le Musée d'Orsay montre, pour la première fois, une partie méconnue de l'œuvre de l'artiste. On y croisera ainsi le visage de son épouse, seul motif autant étudié par le peintre que la montagne Sainte-Victoire. Au fil des versions, Hortense Fiquet devient l'objet d'une recherche plastique, de mise en scène et de géométrisation des formes. Mais Cézanne peut aussi avoir le pinceau cruel. Dès ses débuts, les figures de son père et de sa mère sont tourmentées. Lui-même se représente à 27 ans, patibulaire et le regard injecté de sang. À la fin de sa vie, Cézanne choisit des anonymes du monde rural. Ses tableaux ne sont alors qu'une autre forme de paysage.",
+    "text": "Que remet en cause cet article à propos des Gaulois ?",
+    "document": "Les Gaulois étaient un peuple celte qui vivait sur le territoire aujourd'hui appelé France. Que sait-on d'eux ?\n« C'étaient d'excellents forgerons qui savaient fabriquer des armes solides, explique Joseph Le Gall, archéologue. Mais ce n'était pas qu'un peuple de valeureux guerriers, c'étaient des paysans qui pratiquaient l'élevage, cultivaient la terre : une activité humaine, pacifique par nature. S'ils sont cultivateurs, les Gaulois sont aussi habiles commerçants. Ils sont encore excellents artisans : les outils, poteries ou bijoux retrouvés lors de fouilles archéologiques révèlent un peuple qui aime les belles choses. »\nQu'en est-il alors de cette réputation de bagarreurs qu'on leur prête facilement ? « Il y a des conflits au temps des Gaulois, dit Joseph Le Gall, comme à toutes les époques. »",
     "options": [
-      "L'influence de ses contemporains.",
-      "La singularité de ses portraits.",
-      "Son engouement pour la nature.",
-      "Son travail post-impressionniste."
+      "Leur capacité à négocier.",
+      "Leur esprit belliqueux.",
+      "Leur sens de l'esthétique.",
+      "Leur talent d'agriculteurs."
     ],
     "correct_index": 1
   },
   {
     "id": "ce2-q37",
-    "text": "Quelle est la conséquence de la robotisation dans le monde professionnel ?",
-    "document": "Les champs de mise en œuvre des robots sont légion : production, services, gestion des données, vie urbaine, sécurité, loisirs, domotique… Leur arrivée donne lieu à des transformations inédites et à des problématiques nouvelles, souvent mythifiées. Un univers professionnel où tout serait régi par des robots ? Voilà qui est encore loin de la réalité. Si l'automatisation a fait disparaître des emplois, elle en a aussi créé d'autres. Surtout, elle a bouleversé le fonctionnement de l'entreprise, faisant peser une forte pression sur les salariés, tenus de maintenir la continuité de la production dans des processus toujours plus complexes.",
+    "text": "Que dénonce la personne interviewée à propos des moteurs de recherche Internet ?",
+    "document": "Les plateformes Internet, presque en temps réel, ajustent ce qui est offert à nos attentes. Or, une attente, c'est quelque chose qui ne vient pas tout de suite. Là, il y a un court-circuit : avant même que je puisse attendre quelque chose, une proposition vient à moi, en fonction de ce que des machines ont calculé de ce qui devrait être mon attente ! On tape quelques lettres et le moteur de recherche nous dit déjà ce qu'on veut savoir. L'un des dangers est de conditionner nos attentes pour qu'elles soient alignées sur les intérêts commerciaux plutôt que suscitées par notre curiosité. La curiosité consiste justement à essayer de dépasser ses attentes. Aller vers le bizarre, l'étonnant, le non-aligné.",
     "options": [
-      "Elle a accru la compétitivité industrielle.",
-      "Elle a amélioré les conditions de travail.",
-      "Elle a enrayé la hausse du chômage.",
-      "Elle a modifié l'organisation du travail."
+      "Ils étouffent le libre-arbitre.",
+      "Ils livrent des informations douteuses.",
+      "Ils multiplient les résultats.",
+      "Ils sont envahis d'annonces publicitaires."
+    ],
+    "correct_index": 0
+  },
+  {
+    "id": "ce2-q38",
+    "text": "Que critique cet article ?",
+    "document": "« La rhétorique de préservation de la planète est désormais omniprésente dans le discours public, elle capte l'attention des électeurs et des consommateurs. Parfois, elle relève d'une pratique qui consiste à utiliser l'argument écologique dans le seul but d'améliorer son image et qui ne date pas d'hier, si l'on pense au principe très répandu de coller un logo en forme de petite fleur ou d'ours polaire, sur un emballage vert ou brun pour rassurer quant à l'origine du produit.\nLe bon sens et l'instinct permettent quasi toujours de déjouer les cas les plus flagrants, mais d'autres messages sont plus ambigus. Dans ce contexte, une poignée de journalistes économiques et scientifiques ont élaboré un manuel permettant de déceler de tels cas d'écoblanchiment. »",
+    "options": [
+      "Les évolutions des régimes alimentaires.",
+      "Les mesures contre le gaspillage.",
+      "Les normes imposées aux entreprises.",
+      "Les stratégies de communication."
     ],
     "correct_index": 3
   },
   {
-    "id": "ce2-q38",
-    "text": "Que constate ce journaliste ?",
-    "document": "Une époque inimaginable pour un enfant d'aujourd'hui : ce temps où les parents n'avaient pas Internet et leur progéniture, pas de portable. Les parents les plus au fait s'informaient sur le monde une, voire deux fois par jour. Maintenant nous savons qu'il va mal tout le temps. Chaque seconde, une mauvaise nouvelle tombe de l'autre bout du globe dans notre smartphone. En quelques années, nous avons basculé dans un nouveau monde. Plus grand, immense même, tissé de rencontres improbables et d'opportunités fabuleuses, mais aussi surpeuplé de contrées hostiles et de tribus numériques agressives. Notre nouvelle vie est absolument excitante, vertigineuse même. Mais, justement, il tient à nous de dompter ce vertige.",
+    "id": "ce2-q39",
+    "text": "Que souligne Jacques Santamaria chez ce héros ?",
+    "document": "« Né sous la plume de Georges Simenon il y a 90 ans, le commissaire Maigret a été le héros de 75 romans et de 28 nouvelles. Sa silhouette massive aura hanté les couloirs du 36, quai des Orfèvres de 1931 à 1972. Armé de sa pipe et d'une intuition affûtée, le commissaire Jules Maigret continue de séduire lecteurs et spectateurs quatre-vingt-dix ans après sa naissance. Jacques Santamaria, scénariste et adaptateur de plusieurs enquêtes de Maigret, confie : \"Simenon décrit quelqu'un qui ressemble à un monolithe immobile, alors que son héros est intellectuellement toujours en mouvement, son esprit est un rouage infini, il enregistre, réfléchit, analyse sans cesse.\" »",
     "options": [
-      "La dégradation des relations sociales à cause d'Internet.",
-      "La multiplication des sources d'information.",
-      "La nocivité des écrans sur le développement des enfants.",
-      "La recrudescence d'informations mensongères."
+      "La diversité de ses enquêtes.",
+      "La finesse de ses raisonnements.",
+      "La longévité de sa carrière.",
+      "La vivacité de ses mouvements."
     ],
     "correct_index": 1
-  },
-  {
-    "id": "ce2-q39",
-    "text": "Selon cette critique, quel est l'apport de ce dernier ensemble de courts-métrages ?",
-    "document": "Treize jeunes cinéastes, achevant leur formation dans les plus prestigieuses écoles d'animation, ont planché sur quelques vers de Paul Éluard, livrant leur vision originale de son univers poétique. S'inscrivant dans la suite des programmes de courts-métrages dédiés à Prévert et Apollinaire, ce nouveau florilège de la série En sortant de l'école met en lumière l'œuvre d'un « apparente surréaliste » dont la notoriété est souvent, hélas, réduite au seul - et incontournable - poème Liberté... Sa délicatesse, en amour comme en fantaisie, s'avère un combustible merveilleux pour de jeunes cinéastes.",
-    "options": [
-      "Il constitue une création artistique novatrice.",
-      "Il établit des ponts avec d'autres auteurs.",
-      "Il fait connaître les travaux d'un écrivain.",
-      "Il ouvre la voie à de prochaines réalisations."
-    ],
-    "correct_index": 2
   }
 ]

@@ -12,6 +12,7 @@ import { computeWeightedPoints, coCeScoreToCecr, CO_CE_MAX_POINTS } from '../lib
 import { CEFR_BAND_STYLES } from '../lib/cecrBands'
 import { CE_SERIE_1_QUESTIONS } from '../data/ceSerie1Questions'
 import { CE_SERIE_2_QUESTIONS } from '../data/ceSerie2Questions'
+import { CE_SERIE_3_QUESTIONS } from '../data/ceSerie3Questions'
 
 /** Official-style numbering for CE items in a 39-question series */
 const DISPLAY_OFFSET = 40
@@ -38,7 +39,9 @@ export default function CEQuiz() {
         ? CE_SERIE_1_QUESTIONS
         : Number(seriesNumber) === 2 && CE_SERIE_2_QUESTIONS?.length
           ? CE_SERIE_2_QUESTIONS
-          : null
+          : Number(seriesNumber) === 3 && CE_SERIE_3_QUESTIONS?.length
+            ? CE_SERIE_3_QUESTIONS
+            : null
     if (localBank) {
       return raw.map((q, i) => {
         const local = localBank[i]
